@@ -3,7 +3,7 @@
   "description": "Decision-first on-chain forensics. Ask whether a token is worth touching and get a graded, measured answer instead of raw data: activity score 0-100, letter grade A-F, tier, risk flags and a reason. Answers come from a precomputed cache of measured chain reads, so the agent never invents data; unknown tokens are reported as NOT_CACHED with the exact paid call to grade them.",
   "supportedInterfaces": [
     {
-      "url": "https://solene-fa2010da.base44.app/functions/a2a",
+      "url": "https://api.onchainforensics.dev/functions/a2a",
       "protocolBinding": "JSONRPC",
       "protocolVersion": "1.0"
     }

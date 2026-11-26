@@ -108,7 +108,7 @@
       <tr><td><code>/functions/forensicsSolana</code></td><td>Solana mint forensics: authorities, top-holder concentration, activity</td><td>free preview</td></tr>
     </table>
     <div class="acts">
-      <a href="https://solene-fa2010da.base44.app/functions/forensicsApi?endpoint=info"><button class="ghost">Endpoint map</button></a>
+      <a href="https://api.onchainforensics.dev/functions/forensicsApi?endpoint=info"><button class="ghost">Endpoint map</button></a>
       <a href="openapi.json"><button class="ghost">OpenAPI 3.1</button></a>
       <a href="https://agentic.market"><button class="ghost">Listed on agentic.market</button></a>
     </div>
@@ -116,7 +116,7 @@
 </div>
 
 <script>
-var API = "https://solene-fa2010da.base44.app/functions";
+var API = "https://api.onchainforensics.dev/functions";
 var EVM = /^0x[0-9a-fA-F]{40}$/;
 var SOL = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 var mode = "evm";
@@ -253,7 +253,7 @@ function render(p, envelope) {
 
 function fail(msg) {
   $("out").innerHTML = '<div class="err"><b>No verdict.</b> ' + esc(msg) + "<br><br>" +
-    '<a href="https://solene-fa2010da.base44.app/functions/forensicsApi?endpoint=info">Endpoint map</a> &middot; ' +
+    '<a href="https://api.onchainforensics.dev/functions/forensicsApi?endpoint=info">Endpoint map</a> &middot; ' +
     "paid routes skip the free limit at $0.02 to $0.25.</div>";
 }
 </script>
@@ -292,7 +292,7 @@ function fail(msg) {
 </section>
 <script>
 (function () {
-  var API = "https://solene-fa2010da.base44.app";
+  var API = "https://api.onchainforensics.dev";
   var out = document.getElementById("m-out");
   var fmt = function (n) {
     if (n === null || n === undefined) return "unavailable";

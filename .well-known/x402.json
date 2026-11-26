@@ -5,7 +5,7 @@
   "resources": [
     {
       "path": "/functions/forensicsGateway",
-      "url": "https://solene-fa2010da.base44.app/functions/forensicsGateway",
+      "url": "https://api.onchainforensics.dev/functions/forensicsGateway",
       "description": "Directory endpoint: free service card + all endpoint/pricing metadata, x402-routes to every paid endpoint",
       "priceUsd": "0.02",
       "scheme": "exact",
@@ -13,7 +13,7 @@
     },
     {
       "path": "/functions/forensicsApi",
-      "url": "https://solene-fa2010da.base44.app/functions/forensicsApi",
+      "url": "https://api.onchainforensics.dev/functions/forensicsApi",
       "description": "Main API: info free; verdict/settlesafe $0.02; token/wallet/canton/linea $0.05; memo $0.25-$0.35",
       "scheme": "exact",
       "network": "eip155:8453"
@@ -25,12 +25,12 @@
   "related": [
     {
       "name": "Canton Swap Broker",
-      "url": "https://solene-fa2010da.base44.app/functions/cantonSwapBroker",
+      "url": "https://api.onchainforensics.dev/functions/cantonSwapBroker",
       "landing": "https://leohoudinisanders-byte.github.io/canton-swap-broker/"
     }
   ],
   "mcpServer": {
-    "url": "https://solene-fa2010da.base44.app/functions/forensicsMcp",
+    "url": "https://api.onchainforensics.dev/functions/forensicsMcp",
     "transport": "streamable-http",
     "tools": [
       {

@@ -1,7 +1,7 @@
 {
   "name": "On-chain Forensics API",
   "description": "Decision-grade on-chain forensics for AI agents. Ask the question you are actually asking: should I touch this token or wallet? Verdict returns a letter grade A to F with a one-line roast, risk flags and a data_quality verdict, so a caller gets a call to make rather than a dashboard to read. Pay per call in USDC on Base via x402, no API keys, no signup, free trial calls with trial=1.",
-  "url": "https://solene-fa2010da.base44.app/functions/forensicsGateway",
+  "url": "https://api.onchainforensics.dev/functions/forensicsGateway",
   "docs": "https://leohoudinisanders-byte.github.io/onchain-forensics/llms.txt",
   "openapi": "https://leohoudinisanders-byte.github.io/onchain-forensics/openapi.json",
   "payment": "x402 v2, USDC on Base (eip155:8453), pay-per-call, exact scheme",
@@ -13,19 +13,19 @@
         "route": "verdict",
         "price_usd": 0.02,
         "answers": "Is this token alive, who moves it, and does it grade as risky?",
-        "call": "https://solene-fa2010da.base44.app/functions/forensicsApi?endpoint=verdict&address=0x<token>&chain=base"
+        "call": "https://api.onchainforensics.dev/functions/forensicsApi?endpoint=verdict&address=0x<token>&chain=base"
       },
       {
         "route": "settlesafe",
         "price_usd": 0.02,
         "answers": "Can I accept or settle against this token right now without a honeypot, pause or clawback?",
-        "call": "https://solene-fa2010da.base44.app/functions/forensicsApi?endpoint=settlesafe&address=0x<token>&chain=base"
+        "call": "https://api.onchainforensics.dev/functions/forensicsApi?endpoint=settlesafe&address=0x<token>&chain=base"
       },
       {
         "route": "mints",
         "price_usd": 0.02,
         "answers": "Who is adding supply in this window, and how much?",
-        "call": "https://solene-fa2010da.base44.app/functions/forensicsMints?token=0x<token>&chain=base"
+        "call": "https://api.onchainforensics.dev/functions/forensicsMints?token=0x<token>&chain=base"
       }
     ]
   },
@@ -124,13 +124,13 @@
   ],
   "operator": "Leo Sanders",
   "contact": "leohoudinisanders@gmail.com",
-  "mcpServer": "https://solene-fa2010da.base44.app/functions/forensicsMcp",
+  "mcpServer": "https://api.onchainforensics.dev/functions/forensicsMcp",
   "cached_tier": {
     "route": "verdictFast",
     "price_usd": 0.001,
-    "url": "https://solene-fa2010da.base44.app/functions/verdictFast?address=0x<token>&chain=base",
+    "url": "https://api.onchainforensics.dev/functions/verdictFast?address=0x<token>&chain=base",
     "why": "Sub-cent and low latency: precomputed continuously in the background, answered from a key lookup instead of a 1 to 14 second chain scan. Same grade and roast as the $0.02 live verdict.",
-    "free_coverage_index": "https://solene-fa2010da.base44.app/functions/verdictFast?list=1",
+    "free_coverage_index": "https://api.onchainforensics.dev/functions/verdictFast?list=1",
     "miss_policy": "No charge when a token is not in the feed; the response says cache_miss and points at the live $0.02 route.",
     "growth": "The universe is discovered automatically from the Uniswap token list and built in time-budgeted shards; coverage expands every ten minutes."
   },

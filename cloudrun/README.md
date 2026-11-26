@@ -36,7 +36,7 @@ gcloud run deploy onchain-forensics-a2a \
   --min-instances 0 \
   --max-instances 20 \
   --memory 512Mi \
-  --set-env-vars "GRADE_SOURCE=https://solene-fa2010da.base44.app/functions/a2a,GRADE_SOURCE_MODE=a2a,RPC_URL=https://mainnet.base.org"
+  --set-env-vars "GRADE_SOURCE=https://api.onchainforensics.dev/functions/a2a,GRADE_SOURCE_MODE=a2a,RPC_URL=https://mainnet.base.org"
 
 # the service URL is the agent url in the card; publish it
 URL=$(gcloud run services describe onchain-forensics-a2a --region "$REGION" --format 'value(status.url)')

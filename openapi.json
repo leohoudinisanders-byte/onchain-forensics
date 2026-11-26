@@ -86,7 +86,7 @@
   },
   "servers": [
     {
-      "url": "https://solene-fa2010da.base44.app"
+      "url": "https://api.onchainforensics.dev"
     }
   ],
   "paths": {

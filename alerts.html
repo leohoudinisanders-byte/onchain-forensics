@@ -83,11 +83,11 @@
 
   <h2 id="subscribe">Pay for fifty contracts and same-day mail</h2>
   <p class="sub" style="font-size:15px;margin-bottom:10px">Payment is USDC on Base over x402, the same rail the rest of this API settles on. The email is required before payment, so you cannot pay for alerts we cannot deliver. Paying with an email that is already subscribed extends it rather than stacking a second one.</p>
-<pre>curl -X POST "https://solene-fa2010da.base44.app/functions/alertsSubscribe" \
+<pre>curl -X POST "https://api.onchainforensics.dev/functions/alertsSubscribe" \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com","plan":"month","watchlist":["0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"]}'</pre>
   <p class="sub" style="font-size:15px">That returns a 402 challenge for $29.00. Pay it with any x402 client and you get back an <code>alerts_key</code> and an <code>expires_at</code>. Check status any time:</p>
-<pre>curl -X POST "https://solene-fa2010da.base44.app/functions/alertsSubscribe" \
+<pre>curl -X POST "https://api.onchainforensics.dev/functions/alertsSubscribe" \
   -H "Content-Type: application/json" -H "X-Alerts-Key: fxa_..." \
   -d '{"action":"status"}'</pre>
   <div class="note">No custodial account, no card on file. USDC in, thirty days of alerts out. If you already started on the free tier, the same email upgrades it in place and keeps the watchlist you built.</div>
@@ -110,7 +110,7 @@
 
 <script>
 (function () {
-  var FREE = "https://solene-fa2010da.base44.app/functions/alertsFree";
+  var FREE = "https://api.onchainforensics.dev/functions/alertsFree";
   var form = document.getElementById("free-form");
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -157,7 +157,7 @@
   try {
     if (!sessionStorage.getItem("ofv1")) {
       sessionStorage.setItem("ofv1", "1");
-      var bq = "https://solene-fa2010da.base44.app/functions/pageBeacon?k=alerts&p=" +
+      var bq = "https://api.onchainforensics.dev/functions/pageBeacon?k=alerts&p=" +
         encodeURIComponent(location.pathname) + "&r=" +
         encodeURIComponent(document.referrer ? (document.referrer.split("/")[2] || "") : "");
       fetch(bq, { method: "GET", keepalive: true, mode: "cors" }).catch(function () {});

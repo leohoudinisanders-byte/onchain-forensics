@@ -7,14 +7,14 @@
   try {
     if (!sessionStorage.getItem("ofv1")) {
       sessionStorage.setItem("ofv1", "1");
-      var bq = "https://solene-fa2010da.base44.app/functions/pageBeacon?k=token&p=" +
+      var bq = "https://api.onchainforensics.dev/functions/pageBeacon?k=token&p=" +
         encodeURIComponent(location.pathname) + "&r=" +
         encodeURIComponent(document.referrer ? (document.referrer.split("/")[2] || "") : "");
       fetch(bq, { method: "GET", keepalive: true, mode: "cors" }).catch(function () {});
     }
   } catch (e) {}
 
-  var API = "https://solene-fa2010da.base44.app/functions/alertsFree";
+  var API = "https://api.onchainforensics.dev/functions/alertsFree";
   var mount = document.getElementById("token-watch");
   if (!mount) return;
   var address = (mount.getAttribute("data-address") || "").trim();

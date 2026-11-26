@@ -67,7 +67,7 @@ If a human asks to be told about a token rather than asking again, this is the r
 
 If you need a verdict in-path, on every trade, or thousands of times an hour, use the cached feed instead of the live scan:
 
-- `GET https://solene-fa2010da.base44.app/functions/verdictFast?address=0x<token>&chain=base|ethereum` at **$0.001**
+- `GET https://api.onchainforensics.dev/functions/verdictFast?address=0x<token>&chain=base|ethereum` at **$0.001**
 - Same letter grade A to F, roast, risk flags and next_calls as the $0.02 live verdict. Precomputed continuously in the background, answered from a key lookup instead of a 1 to 14 second chain scan.
 - See exactly which tokens are in the feed for free: `?list=1` returns the whole cache with grades and timestamps.
 - Coverage grows every ten minutes as the builder works through the token universe. If your token is not there yet, the call costs you nothing: the call returns `cache_miss: true` with a pointer to the live route, and no payment settles.
@@ -112,8 +112,8 @@ you already need them, but do not start there.
 ## Routes and prices (all x402 v2, exact scheme, eip155:8453)
 
 Base URLs:
-- Gateway (directory + routing): https://solene-fa2010da.base44.app/functions/forensicsGateway
-- Main API: https://solene-fa2010da.base44.app/functions/forensicsApi
+- Gateway (directory + routing): https://api.onchainforensics.dev/functions/forensicsGateway
+- Main API: https://api.onchainforensics.dev/functions/forensicsApi
 
 Decision routes:
 - info, FREE. Service card, endpoint catalog, pricing.
@@ -143,7 +143,7 @@ Send any request, receive HTTP 402 with x402 v2 payment requirements (accepts[])
 
 ## MCP server (Claude, ChatGPT, any MCP client)
 
-- Endpoint: https://solene-fa2010da.base44.app/functions/forensicsMcp (streamable HTTP, JSON-RPC 2.0)
+- Endpoint: https://api.onchainforensics.dev/functions/forensicsMcp (streamable HTTP, JSON-RPC 2.0)
 - Tools: forensics_info (free), token_verdict ($0.02), settle_safe ($0.02), wallet_screen ($0.05), token_profile ($0.05), diligence_memo ($0.25 / $0.35 with counterparty)
 - Same x402 pay-per-call: a paid tools/call returns HTTP 402 with PAYMENT-REQUIRED until paid, then sign and retry with X-PAYMENT.
 - Also indexed in the Coinbase x402 Bazaar (type: mcp, transport: streamable-http).

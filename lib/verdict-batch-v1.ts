@@ -16,7 +16,7 @@ const PRICE_ATOMIC = "1000000"; // $1.00 in USDC atomic units (6 decimals)
 const PRICE_USD = "$1.00";
 const NETWORK = "eip155:8453";
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const RESOURCE = "https://solene-fa2010da.base44.app/functions/verdictBatch";
+const RESOURCE = "https://api.onchainforensics.dev/functions/verdictBatch";
 const SERVICE = "onchain-forensics-cached";
 const DEFAULT_FACILITATORS = [
   "https://api.cdp.coinbase.com/platform/v2/x402",

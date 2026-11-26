@@ -25,7 +25,7 @@ const PUBLIC_BASE_URL = (process.env.PUBLIC_BASE_URL || `http://localhost:${PORT
 // Two supported shapes:
 //   a2a    (default) POST JSON-RPC message/send to the measured-verdict peer and read its artifact
 //   direct GET {GRADE_SOURCE}?address=...&chain=... and read a plain verdict JSON
-const GRADE_SOURCE = (process.env.GRADE_SOURCE || "https://solene-fa2010da.base44.app/functions/a2a").replace(/\/$/, "");
+const GRADE_SOURCE = (process.env.GRADE_SOURCE || "https://api.onchainforensics.dev/functions/a2a").replace(/\/$/, "");
 const GRADE_SOURCE_MODE = process.env.GRADE_SOURCE_MODE || "a2a";
 const RPC_URL = process.env.RPC_URL || "https://mainnet.base.org";
 const CHAIN_ID = Number(process.env.CHAIN_ID || 8453);

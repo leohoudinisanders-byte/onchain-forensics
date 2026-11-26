@@ -16,7 +16,7 @@ const PRICE_ATOMIC = "1000"; // $0.001 in USDC atomic units (6 decimals)
 const PRICE_USD = "$0.001";
 const NETWORK = "eip155:8453";
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const RESOURCE = "https://solene-fa2010da.base44.app/functions/verdictFast";
+const RESOURCE = "https://api.onchainforensics.dev/functions/verdictFast";
 const SERVICE = "onchain-forensics-cached";
 const DEFAULT_FACILITATORS = [
   "https://api.cdp.coinbase.com/platform/v2/x402",
@@ -112,8 +112,8 @@ Deno.serve(async (req: Request) => {
     return jsonResp({
       error: "missing_address",
       hint: "?address=0x<contract>&chain=base|ethereum",
-      example: "https://solene-fa2010da.base44.app/functions/verdictFast?address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&chain=base",
-      cache_preview: "https://solene-fa2010da.base44.app/functions/verdictFast?list=1",
+      example: "https://api.onchainforensics.dev/functions/verdictFast?address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&chain=base",
+      cache_preview: "https://api.onchainforensics.dev/functions/verdictFast?list=1",
     }, 400);
   }
 

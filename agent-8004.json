@@ -13,43 +13,43 @@
   "services": [
     {
       "name": "x402 API gateway",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/forensicsGateway",
+      "endpoint": "https://api.onchainforensics.dev/functions/forensicsGateway",
       "price_usd": "0.02",
       "description": "Entry point. 'Should I touch this token or wallet?' returns the graded decision plus next calls."
     },
     {
       "name": "verdict",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/forensicsVerdict",
+      "endpoint": "https://api.onchainforensics.dev/functions/forensicsVerdict",
       "price_usd": "0.02",
       "description": "Token or wallet activity verdict: grade, score, risk flags, roast."
     },
     {
       "name": "settlesafe",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/forensicsSettlesafe",
+      "endpoint": "https://api.onchainforensics.dev/functions/forensicsSettlesafe",
       "price_usd": "0.02",
       "description": "Can this asset settle a payment? ERC-20 readability, canonical/counterfeit check, decimals."
     },
     {
       "name": "memo",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/forensicsMemo",
+      "endpoint": "https://api.onchainforensics.dev/functions/forensicsMemo",
       "price_usd": "0.25",
       "description": "Composed due-diligence answer for one token or wallet: supply, activity, asset verification, minting, concentration."
     },
     {
       "name": "sweep",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/forensicsSweep",
+      "endpoint": "https://api.onchainforensics.dev/functions/forensicsSweep",
       "price_usd": "0.25",
       "description": "Wallet portfolio sweep: real holdings, dormant dust, and what is worth ignoring."
     },
     {
       "name": "batch",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/verdictBatch",
+      "endpoint": "https://api.onchainforensics.dev/functions/verdictBatch",
       "price_usd": "3.00-10.00",
       "description": "Screen 25 to 500 tokens from cache. Ladder: 25/$1.00, 100/$3.00, 250/$6.00, 500/$10.00."
     },
     {
       "name": "free embeddable badge",
-      "endpoint": "https://solene-fa2010da.base44.app/functions/verdictBadge",
+      "endpoint": "https://api.onchainforensics.dev/functions/verdictBadge",
       "price_usd": "0",
       "description": "SVG grade badge for any contract, no key, degrades to NOT GRADED instead of breaking a page."
     },
