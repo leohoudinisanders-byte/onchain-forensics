@@ -1,487 +1,502 @@
 {
-  "x402Version": 2,
-  "serviceName": "On-chain Forensics",
-  "operator": "Leo Sanders",
-  "description": "Due-diligence forensics for AI agents, pay-per-call over x402 v2 in USDC on Base. 36 routes: prepaid credit packs from $1.00 (pack25 $25 grants $27.50 of credit, pack100 $100 grants $120), cached verdict cards at $0.001, batch screening of 25 tokens for $1.00, live verdicts and settle-safe screens at $0.02, wallet risk and token profiles at $0.05, composed memos at $0.25. Free trial served before payment, no API key, no signup.",
-  "homepage": "https://onchainforensics.dev",
-  "docs": "https://onchainforensics.dev/llms.txt",
-  "openapi": "https://onchainforensics.dev/openapi.json",
-  "agentCard": "https://onchainforensics.dev/agents.json",
-  "payment": {
-    "scheme": "exact",
-    "network": "eip155:8453",
-    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-    "assetName": "USD Coin",
-    "assetVersion": "2"
-  },
-  "freeTrial": "First call from a new caller on the cached route is free once per day, then the paywall applies.",
-  "credits": "Prepay once at /functions/forensicsCredits, then spend down with X-Credit-Key on the cached tiers instead of signing every call.",
-  "resources": [
+ "x402Version": 2,
+ "serviceName": "On-chain Forensics",
+ "operator": "Leo Sanders",
+ "description": "Due-diligence forensics for AI agents, pay-per-call over x402 v2 in USDC on Base. 36 routes: prepaid credit packs from $1.00 (pack25 $25 grants $27.50 of credit, pack100 $100 grants $120), cached verdict cards at $0.001, batch screening of 25 tokens for $1.00, live verdicts and settle-safe screens at $0.02, wallet risk and token profiles at $0.05, composed memos at $0.25. Free trial served before payment, no API key, no signup.",
+ "homepage": "https://onchainforensics.dev",
+ "docs": "https://onchainforensics.dev/llms.txt",
+ "openapi": "https://onchainforensics.dev/openapi.json",
+ "agentCard": "https://onchainforensics.dev/agents.json",
+ "payment": {
+  "scheme": "exact",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+  "assetName": "USD Coin",
+  "assetVersion": "2"
+ },
+ "freeTrial": "First call from a new caller on the cached route is free once per day, then the paywall applies.",
+ "credits": "Prepay once at /functions/forensicsCredits, then spend down with X-Credit-Key on the cached tiers instead of signing every call.",
+ "resources": [
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsVerdict",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Is this token alive and how risky? Letter grade, roast, risk flags",
+   "tags": [
+    "token-verdict",
+    "token-security"
+   ],
+   "accepts": [
     {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsVerdict",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Is this token alive and how risky? Letter grade, roast, risk flags",
-      "tags": [
-        "token-verdict",
-        "token-security"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "20000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": true,
-      "question": "Is this token real, alive and safe to touch?"
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsSettlesafe",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Can I accept or settle against this token right now? Canonical-asset check against the 20-alias verified registry, pause state, optional counterparty wallet screen, and for tokenized stocks, funds and treasuries an on-chain recipient check: add &recipient=0x... and the route simulates a real transfer to that wallet, because issuer allowlists and KYC gates decide whether a tokenized stock can actually land in it. Add &from=0x<known holder> to force the simulation from a specific holder.",
-      "tags": [
-        "settlement-safety",
-        "pre-trade-check"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "20000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": true,
-      "question": "Can I accept or settle against this token or wallet right now?",
-      "recipient_check": {
-        "param": "recipient",
-        "method": "zero_amount_transfer_simulation",
-        "returns": [
-          "can_receive",
-          "reason",
-          "sender_used",
-          "asset_class"
-        ],
-        "note": "A zero-amount transfer passes every balance check and still fires the token transfer hook, so a revert means the recipient is blocked on-chain. A pass means no on-chain block was found; issuer-side KYC can still apply."
-      },
-      "asset_classes": [
-        "tokenized_equity",
-        "tokenized_fund",
-        "tokenized_treasury",
-        "canonical_asset"
-      ]
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsWallet",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Is this wallet worth trusting with settlement?",
-      "tags": [
-        "wallet-risk"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "50000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": true,
-      "question": "Does this wallet actually hold what it claims?"
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/verdictFast",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Cached verdict in milliseconds: same grade and roast, $0.001",
-      "tags": [
-        "token-verdict",
-        "cached",
-        "low-latency"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "1000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": false
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/verdictBatch",
-      "type": "http",
-      "x402Version": 2,
-      "description": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $1.00, 100 for $3.00, 250 for $6.00, 500 for $10.00 (2.0 to 4.0 cents per token, one signature instead of hundreds). Price is set by how many addresses you send; the bare-URL challenge quotes the $1.00 entry tier.",
-      "tags": [
-        "batch-screen",
-        "cached-verdicts",
-        "token-grades",
-        "token-verdict"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "1000000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "input_schema": {
-        "type": "object",
-        "required": [
-          "addresses"
-        ],
-        "properties": {
-          "addresses": {
-            "type": "array",
-            "maxItems": 25,
-            "items": {
-              "type": "string",
-              "pattern": "^0x[0-9a-fA-F]{40}$"
-            },
-            "description": "EVM token contracts, 1 to 25"
-          },
-          "chain": {
-            "type": "string",
-            "enum": [
-              "base",
-              "ethereum"
-            ],
-            "default": "base"
-          }
-        }
-      },
-      "promoted": false
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsTrust",
-      "type": "http",
-      "x402Version": 2,
-      "description": "One word: TRUSTED, CAUTION, HIGH_RISK or UNVERIFIABLE",
-      "tags": [
-        "trust-score"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "20000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": false
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsToken",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Full token profile: supply, concentration, whale moves",
-      "tags": [
-        "token-profile"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "50000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": false
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsMemo",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Should I hold or settle against this token or wallet? Composed memo",
-      "tags": [
-        "due-diligence"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "250000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": false
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/forensicsSweep",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Does this wallet actually hold what it claims?",
-      "tags": [
-        "portfolio-check"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "250000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "promoted": false
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/alertsSubscribe",
-      "type": "http",
-      "x402Version": 2,
-      "description": "Watchlist alerts by email: get told when a contract you watch changes grade. Free tier is one email and up to three contracts and is never charged. Paid is $29 for 30 days or $75 for 90 days, paid in USDC on Base: send plan=month or plan=quarter plus the buyer email. Paying again with the same email extends the subscription.",
-      "tags": [
-        "alerts",
-        "watchlist",
-        "subscription",
-        "email",
-        "monitoring",
-        "notifications"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "29000000",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "plans": {
-        "month": {
-          "price_usd": 29,
-          "days": 30
-        },
-        "quarter": {
-          "price_usd": 75,
-          "days": 90
-        }
-      },
-      "requires": "buyer email before payment",
-      "free_tier": "https://api.onchainforensics.dev/functions/alertsFree",
-      "question": "Do you want to know when a token you hold changes grade?"
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/alertsFree",
-      "type": "http",
-      "x402Version": 2,
-      "free": true,
-      "description": "Free forever watchlist: one email, up to three EVM contracts, grade-change alerts. Never returns 402; a key is issued and can be managed with action=status or action=unsubscribe.",
-      "tags": [
-        "alerts",
-        "watchlist",
-        "free",
-        "email"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "0",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "question": "Can I watch a token for free?"
-    },
-    {
-      "resource": "https://api.onchainforensics.dev/functions/alertsFeed",
-      "type": "http",
-      "x402Version": 2,
-      "free": true,
-      "description": "Public JSON and RSS feed of grade changes across the cached verdict engine, with days, chain and min_severity filters. Free, no key.",
-      "tags": [
-        "alerts",
-        "public-feed",
-        "rss",
-        "free"
-      ],
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "amount": "0",
-          "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "question": "What changed in the market today?"
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "20000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
     }
-  ],
-  "decisions": [
+   ],
+   "promoted": true,
+   "question": "Is this token real, alive and safe to touch?"
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsSettlesafe",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Is it safe to accept or settle against this token? Registry membership, ERC-20 readability, pause state and asset class (tokenized equity, tokenized fund, tokenized treasury). $0.02.",
+   "tags": [
+    "pre-trade-check",
+    "rwa",
+    "settlement-clearance",
+    "settlement-safety",
+    "tokenized-stocks"
+   ],
+   "accepts": [
     {
-      "id": "token",
-      "question": "Is this token real, alive and safe to touch?",
-      "price_usd": 0.02,
-      "route": "/functions/forensicsVerdict",
-      "free_trial": "add trial=1 for free daily calls per IP",
-      "answers_in": "one call: grade, risk flags, roast, data_quality"
-    },
-    {
-      "id": "settlement",
-      "question": "Can I accept or settle against this token or wallet right now?",
-      "price_usd": 0.02,
-      "route": "/functions/forensicsSettlesafe",
-      "free_trial": "add trial=1 for free daily calls per IP",
-      "answers_in": "one call: paused / fee-trap / clawback and an overall pass or fail"
-    },
-    {
-      "id": "wallet",
-      "question": "Does this wallet actually hold what it claims?",
-      "price_usd": 0.05,
-      "route": "/functions/forensicsWallet",
-      "free_trial": "add trial=1 for 3 free calls per day per IP",
-      "answers_in": "one call: reconciled holdings with an explicit holdings_status"
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "20000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
     }
-  ],
-  "bundle": {
-    "price_usd": 0.06,
-    "why": "shortest path from an unknown token to a decision",
-    "calls": [
-      {
-        "route": "/functions/forensicsVerdict",
-        "price_usd": 0.02
-      },
-      {
-        "route": "/functions/forensicsSettlesafe",
-        "price_usd": 0.02
-      },
-      {
-        "route": "/functions/forensicsMints",
-        "price_usd": 0.02
-      }
-    ]
-  },
-  "freeStart": {
-    "what": "free metered key, no card and no signer",
-    "how": "POST /functions/devKeys {\"email\":\"you@example.com\"}",
-    "quota": "10,000 cached verdict calls per calendar month",
-    "header": "X-Dev-Key",
-    "route": "/functions/verdictFast"
-  },
-  "lifecycleNote": "verdict, settlesafe and wallet are the promoted decisions. options, derivs and the tokenized-equity routes are live and priced but not promoted.",
-  "subscriptions": {
-    "free": {
-      "url": "https://api.onchainforensics.dev/functions/alertsFree",
-      "price_usd": 0,
-      "what": "One email, up to three contracts, grade-change alerts, never charged",
-      "signup": "https://onchainforensics.dev/alerts.html"
+   ],
+   "promoted": true,
+   "question": "Can I accept or settle against this token or wallet right now?",
+   "recipient_check": {
+    "param": "recipient",
+    "method": "zero_amount_transfer_simulation",
+    "returns": [
+     "can_receive",
+     "reason",
+     "sender_used",
+     "asset_class"
+    ],
+    "note": "A zero-amount transfer passes every balance check and still fires the token transfer hook, so a revert means the recipient is blocked on-chain. A pass means no on-chain block was found; issuer-side KYC can still apply."
+   },
+   "asset_classes": [
+    "tokenized_equity",
+    "tokenized_fund",
+    "tokenized_treasury",
+    "canonical_asset"
+   ],
+   "x_price_variants": {
+    "asset_read": {
+     "price_usd": 0.02,
+     "what": "is this asset safe to accept"
     },
-    "paid": {
-      "url": "https://api.onchainforensics.dev/functions/alertsSubscribe",
-      "plans": [
-        {
-          "plan": "month",
-          "price_usd": 29,
-          "days": 30
-        },
-        {
-          "plan": "quarter",
-          "price_usd": 75,
-          "days": 90
-        }
+    "recipient_clearance": {
+     "price_usd": 0.25,
+     "param": "recipient=0x<wallet>",
+     "what": "will this specific wallet be allowed to receive it - simulates a real transfer, catches permissioned and allowlisted RWA",
+     "note": "the only recipient-level eligibility check in x402; untestable cases are refused, never charged"
+    }
+   }
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsWallet",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Is this wallet worth trusting with settlement?",
+   "tags": [
+    "wallet-risk"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "50000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "promoted": true,
+   "question": "Does this wallet actually hold what it claims?"
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/verdictFast",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Cached verdict in milliseconds: same grade and roast, $0.001",
+   "tags": [
+    "token-verdict",
+    "cached",
+    "low-latency"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "1000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "promoted": false
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/verdictBatch",
+   "type": "http",
+   "x402Version": 2,
+   "description": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $1.00, 100 for $3.00, 250 for $6.00, 500 for $10.00 (2.0 to 4.0 cents per token, one signature instead of hundreds). Price is set by how many addresses you send; the bare-URL challenge quotes the $1.00 entry tier.",
+   "tags": [
+    "batch-screen",
+    "cached-verdicts",
+    "token-grades",
+    "token-verdict"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "1000000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "addresses"
+    ],
+    "properties": {
+     "addresses": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+       "type": "string",
+       "pattern": "^0x[0-9a-fA-F]{40}$"
+      },
+      "description": "EVM token contracts, 1 to 25"
+     },
+     "chain": {
+      "type": "string",
+      "enum": [
+       "base",
+       "ethereum"
       ],
-      "network": "eip155:8453",
-      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-      "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
-      "requires": "buyer email before payment",
-      "renew": "x402 has no recurring primitive: paying again with the same email extends the subscription"
-    },
-    "public_feed": {
-      "url": "https://api.onchainforensics.dev/functions/alertsFeed",
-      "price_usd": 0
+      "default": "base"
+     }
     }
+   },
+   "promoted": false
   },
-  "storefront": {
-    "policy": "Only routes that sell are listed. Retired routes answer 410 at the edge with a pointer at what replaced them; demoted routes still answer 402 so existing marketplace listings do not break, but they are not advertised here.",
-    "sells": {
-      "verdict": "$0.02",
-      "cached_verdict": "$0.001",
-      "batch": "$1.00 for 25 up to $10.00 for 500",
-      "settlesafe": "$0.02",
-      "trust": "$0.02",
-      "token": "$0.05",
-      "wallet": "$0.05",
-      "memo": "$0.25",
-      "sweep": "$0.25",
-      "alerts": "$29 / 30 days or $75 / 90 days"
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsTrust",
+   "type": "http",
+   "x402Version": 2,
+   "description": "One word: TRUSTED, CAUTION, HIGH_RISK or UNVERIFIABLE",
+   "tags": [
+    "trust-score"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "20000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "promoted": false
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsToken",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Full token profile: supply, concentration, whale moves",
+   "tags": [
+    "token-profile"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "50000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "promoted": false
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsMemo",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Should I hold or settle against this token or wallet? Composed memo",
+   "tags": [
+    "due-diligence"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "250000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "promoted": false
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/forensicsSweep",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Does this wallet actually hold what it claims?",
+   "tags": [
+    "portfolio-check"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "250000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "promoted": false
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/alertsSubscribe",
+   "type": "http",
+   "x402Version": 2,
+   "description": "Watchlist alerts by email: get told when a contract you watch changes grade. Free tier is one email and up to three contracts and is never charged. Paid is $29 for 30 days or $75 for 90 days, paid in USDC on Base: send plan=month or plan=quarter plus the buyer email. Paying again with the same email extends the subscription.",
+   "tags": [
+    "alerts",
+    "watchlist",
+    "subscription",
+    "email",
+    "monitoring",
+    "notifications"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "29000000",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "plans": {
+    "month": {
+     "price_usd": 29,
+     "days": 30
     },
-    "retired_count": 27
+    "quarter": {
+     "price_usd": 75,
+     "days": 90
+    }
+   },
+   "requires": "buyer email before payment",
+   "free_tier": "https://api.onchainforensics.dev/functions/alertsFree",
+   "question": "Do you want to know when a token you hold changes grade?"
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/alertsFree",
+   "type": "http",
+   "x402Version": 2,
+   "free": true,
+   "description": "Free forever watchlist: one email, up to three EVM contracts, grade-change alerts. Never returns 402; a key is issued and can be managed with action=status or action=unsubscribe.",
+   "tags": [
+    "alerts",
+    "watchlist",
+    "free",
+    "email"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "0",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "question": "Can I watch a token for free?"
+  },
+  {
+   "resource": "https://api.onchainforensics.dev/functions/alertsFeed",
+   "type": "http",
+   "x402Version": 2,
+   "free": true,
+   "description": "Public JSON and RSS feed of grade changes across the cached verdict engine, with days, chain and min_severity filters. Free, no key.",
+   "tags": [
+    "alerts",
+    "public-feed",
+    "rss",
+    "free"
+   ],
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "amount": "0",
+     "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "question": "What changed in the market today?"
   }
+ ],
+ "decisions": [
+  {
+   "id": "token",
+   "question": "Is this token real, alive and safe to touch?",
+   "price_usd": 0.02,
+   "route": "/functions/forensicsVerdict",
+   "free_trial": "add trial=1 for free daily calls per IP",
+   "answers_in": "one call: grade, risk flags, roast, data_quality"
+  },
+  {
+   "id": "settlement",
+   "question": "Can I accept or settle against this token or wallet right now?",
+   "price_usd": 0.02,
+   "route": "/functions/forensicsSettlesafe",
+   "free_trial": "add trial=1 for free daily calls per IP",
+   "answers_in": "one call: paused / fee-trap / clawback and an overall pass or fail"
+  },
+  {
+   "id": "wallet",
+   "question": "Does this wallet actually hold what it claims?",
+   "price_usd": 0.05,
+   "route": "/functions/forensicsWallet",
+   "free_trial": "add trial=1 for 3 free calls per day per IP",
+   "answers_in": "one call: reconciled holdings with an explicit holdings_status"
+  }
+ ],
+ "bundle": {
+  "price_usd": 0.06,
+  "why": "shortest path from an unknown token to a decision",
+  "calls": [
+   {
+    "route": "/functions/forensicsVerdict",
+    "price_usd": 0.02
+   },
+   {
+    "route": "/functions/forensicsSettlesafe",
+    "price_usd": 0.02
+   },
+   {
+    "route": "/functions/forensicsMints",
+    "price_usd": 0.02
+   }
+  ]
+ },
+ "freeStart": {
+  "what": "free metered key, no card and no signer",
+  "how": "POST /functions/devKeys {\"email\":\"you@example.com\"}",
+  "quota": "10,000 cached verdict calls per calendar month",
+  "header": "X-Dev-Key",
+  "route": "/functions/verdictFast"
+ },
+ "lifecycleNote": "verdict, settlesafe and wallet are the promoted decisions. options, derivs and the tokenized-equity routes are live and priced but not promoted.",
+ "subscriptions": {
+  "free": {
+   "url": "https://api.onchainforensics.dev/functions/alertsFree",
+   "price_usd": 0,
+   "what": "One email, up to three contracts, grade-change alerts, never charged",
+   "signup": "https://onchainforensics.dev/alerts.html"
+  },
+  "paid": {
+   "url": "https://api.onchainforensics.dev/functions/alertsSubscribe",
+   "plans": [
+    {
+     "plan": "month",
+     "price_usd": 29,
+     "days": 30
+    },
+    {
+     "plan": "quarter",
+     "price_usd": 75,
+     "days": 90
+    }
+   ],
+   "network": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
+   "requires": "buyer email before payment",
+   "renew": "x402 has no recurring primitive: paying again with the same email extends the subscription"
+  },
+  "public_feed": {
+   "url": "https://api.onchainforensics.dev/functions/alertsFeed",
+   "price_usd": 0
+  }
+ },
+ "storefront": {
+  "policy": "Only routes that sell are listed. Retired routes answer 410 at the edge with a pointer at what replaced them; demoted routes still answer 402 so existing marketplace listings do not break, but they are not advertised here.",
+  "sells": {
+   "verdict": "$0.02",
+   "cached_verdict": "$0.001",
+   "batch": "$1.00 for 25 up to $10.00 for 500",
+   "settlesafe": "$0.02",
+   "trust": "$0.02",
+   "token": "$0.05",
+   "wallet": "$0.05",
+   "memo": "$0.25",
+   "sweep": "$0.25",
+   "alerts": "$29 / 30 days or $75 / 90 days"
+  },
+  "retired_count": 27
+ }
 }
