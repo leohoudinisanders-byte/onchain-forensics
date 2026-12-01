@@ -48,7 +48,7 @@
       "resource": "https://api.onchainforensics.dev/functions/forensicsSettlesafe",
       "type": "http",
       "x402Version": 2,
-      "description": "Can I accept or settle against this token right now?",
+      "description": "Can I accept or settle against this token right now? Canonical-asset check against the 20-alias verified registry, pause state, optional counterparty wallet screen, and for tokenized stocks, funds and treasuries an on-chain recipient check: add &recipient=0x... and the route simulates a real transfer to that wallet, because issuer allowlists and KYC gates decide whether a tokenized stock can actually land in it. Add &from=0x<known holder> to force the simulation from a specific holder.",
       "tags": [
         "settlement-safety",
         "pre-trade-check"
@@ -68,7 +68,24 @@
         }
       ],
       "promoted": true,
-      "question": "Can I accept or settle against this token or wallet right now?"
+      "question": "Can I accept or settle against this token or wallet right now?",
+      "recipient_check": {
+        "param": "recipient",
+        "method": "zero_amount_transfer_simulation",
+        "returns": [
+          "can_receive",
+          "reason",
+          "sender_used",
+          "asset_class"
+        ],
+        "note": "A zero-amount transfer passes every balance check and still fires the token transfer hook, so a revert means the recipient is blocked on-chain. A pass means no on-chain block was found; issuer-side KYC can still apply."
+      },
+      "asset_classes": [
+        "tokenized_equity",
+        "tokenized_fund",
+        "tokenized_treasury",
+        "canonical_asset"
+      ]
     },
     {
       "resource": "https://api.onchainforensics.dev/functions/forensicsWallet",
