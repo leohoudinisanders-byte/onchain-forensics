@@ -83,7 +83,7 @@
     </select>
     <button id="go">Run free rug check</button>
   </div>
-  <div class="hint" id="hint">10 free token checks per visitor per day. Solana mints and EVM addresses are both accepted.</div>
+  <div class="hint" id="hint">One free cached read per visitor per day, then a free developer key covers 10,000 calls a month. Solana mints and EVM addresses are both accepted.</div>
 
   <div class="out" id="out"></div>
 
@@ -114,7 +114,7 @@
   <p>No single check settles that. This one reads the mechanisms that precede a rug, then tells you what it found. If the mint authority is live, one wallet holds 80 percent, and the only transfers are the deployer trading with itself, you do not need a second opinion.</p>
 
   <h3>How much does a rug check cost?</h3>
-  <p>Free here, 10 token checks per visitor per day. Programmatically it is $0.02 per verdict over x402, paid in USDC on Base with no account, or free up to 10,000 calls a month with a <a href="https://api.onchainforensics.dev/functions/devKeys">developer key</a>.</p>
+  <p>Free here, one cached read per visitor per day. Beyond that a developer key covers 10,000 calls a month free, and over x402 a fresh verdict is $0.02 in USDC on Base with no account. Grab the key at <a href="https://api.onchainforensics.dev/functions/devKeys">api.onchainforensics.dev/functions/devKeys</a>.</p>
 
   <h3>Which chains can I check?</h3>
   <p>Base and Ethereum for EVM tokens, and Solana mints. Auto-detect works from the address shape: 0x plus 40 hex characters is EVM, 32 to 44 base58 characters is a Solana mint.</p>
@@ -164,7 +164,7 @@
         {
           "@type": "Question",
           "name": "How much does a token rug check cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Free on the page for 10 token checks per visitor per day. Programmatic use is $0.02 per verdict over x402 in USDC on Base, or free up to 10,000 calls a month with a developer key." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Free on the page for one cached read per visitor per day. A developer key covers 10,000 calls a month free, and a fresh verdict over x402 is $0.02 in USDC on Base." }
         },
         {
           "@type": "Question",
@@ -212,6 +212,9 @@
     var r = await fetch(url, { headers: { Accept: "application/json" } });
     var j = null;
     try { j = await r.json(); } catch (e) { j = null; }
+    if (r.ok && (!j || typeof j !== "object")) {
+      throw new Error("The read came back empty (HTTP " + r.status + "). Try again, or use the API directly at api.onchainforensics.dev.");
+    }
     if (r.status === 429 && j && j.error === "free_tier_exhausted") {
       throw new Error("You have used today's free checks. They reset at midnight UTC, or an agent can pay $0.02 and skip the limit.");
     }
@@ -302,7 +305,7 @@
         var chains = choice === "auto" ? ["base", "ethereum"] : [choice];
         var payload = null, envelope = null;
         for (var i = 0; i < chains.length; i++) {
-          envelope = await get(API + "/forensicsApi?endpoint=verdict&address=" + encodeURIComponent(raw) + "&chain=" + chains[i] + "&trial=1");
+          envelope = await get(API + "/functions/verdictFast?address=" + encodeURIComponent(raw) + "&chain=" + chains[i]);
           payload = envelope.data || envelope;
           if (!dead(payload)) break;
         }

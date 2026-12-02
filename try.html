@@ -67,7 +67,7 @@
     <input id="addr" placeholder="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" spellcheck="false" autocomplete="off">
     <button id="go">Run free check</button>
   </div>
-  <div class="hint" id="hint">Base or Ethereum ERC-20 contract. 10 free token checks and 3 free wallet checks per visitor per day.</div>
+  <div class="hint" id="hint">Base or Ethereum ERC-20 contract. One free cached token read and 3 free wallet checks per visitor per day.</div>
 
   <div class="out" id="out"></div>
 
@@ -129,7 +129,7 @@ for (var i = 0; i < tabs.length; i++) {
       : "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
     $("hint").textContent = mode === "sol" ? "Any Solana SPL mint. 5 free Solana checks per visitor per day."
       : mode === "wallet" ? "Base or Ethereum wallet address. 3 free wallet checks per visitor per day."
-      : "Base or Ethereum ERC-20 contract. 10 free token checks and 3 free wallet checks per visitor per day.";
+      : "Base or Ethereum ERC-20 contract. One free cached token read and 3 free wallet checks per visitor per day.";
     $("out").innerHTML = "";
   });
 }
@@ -151,8 +151,9 @@ async function run() {
     if (mode === "sol") {
       payload = await get(API + "/forensicsSolana?mint=" + encodeURIComponent(raw));
     } else {
-      var ep = mode === "wallet" ? "wallet" : "verdict";
-      envelope = await get(API + "/forensicsApi?endpoint=" + ep + "&address=" + encodeURIComponent(raw) + "&chain=base&trial=1");
+      envelope = mode === "wallet"
+        ? await get(API + "/forensicsApi?endpoint=wallet&address=" + encodeURIComponent(raw) + "&chain=base&trial=1")
+        : await get(API + "/functions/verdictFast?address=" + encodeURIComponent(raw) + "&chain=base");
       payload = envelope.data || envelope;
     }
     render(payload, envelope);
