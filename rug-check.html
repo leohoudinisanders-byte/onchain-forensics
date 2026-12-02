@@ -215,6 +215,9 @@
     if (r.status === 429 && j && j.error === "free_tier_exhausted") {
       throw new Error("You have used today's free checks. They reset at midnight UTC, or an agent can pay $0.02 and skip the limit.");
     }
+    if (r.status === 402) {
+      throw new Error("This network has spent its free checks for today. A paid read is $0.02 in USDC on Base, or grab a developer key for 10,000 free calls a month at api.onchainforensics.dev/functions/devKeys. Free page checks reset at midnight UTC.");
+    }
     if (!r.ok) throw new Error((j && (j.detail || j.error)) || ("HTTP " + r.status));
     return j;
   }
@@ -314,6 +317,15 @@
   }
 
   $("go").addEventListener("click", run);
+
+  // A shared link can carry the address: rug-check.html?address=0x..&chain=base
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var a = (q.get("address") || q.get("addr") || "").trim();
+    var c = (q.get("chain") || "").toLowerCase();
+    if (c === "base" || c === "ethereum" || c === "solana") $("chain").value = c;
+    if (a) { $("addr").value = a; run(); }
+  })();
   $("addr").addEventListener("keydown", function (e) { if (e.key === "Enter") run(); });
   $("chain").addEventListener("change", function () {
     $("hint").textContent = $("chain").value === "solana"
