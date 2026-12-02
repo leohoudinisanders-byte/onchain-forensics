@@ -87,6 +87,10 @@
 
   <div class="out" id="out"></div>
 
+  <h2>Recently downgraded</h2>
+  <p>Straight from the public grade feed: tokens that lost a full letter in the last two weeks. Each one is a check that would have caught it, if anyone had been watching.</p>
+  <div id="recent"><div class="hint">Loading the last two weeks of grade changes&hellip;</div></div>
+
   <h2>What a rug looks like before it happens</h2>
   <p>A rug is rarely one event. It is a set of permissions and balances left in place after the launch. These are the ones worth reading, and the ones this check reads:</p>
   <ul>
@@ -335,6 +339,50 @@
       ? "Solana mint: 32 to 44 base58 characters. 10 free checks per visitor per day."
       : "10 free token checks per visitor per day. Auto-detect reads Base first, then Ethereum.";
   });
+})();
+</script>
+<script>
+/* View counter: once per tab session, fire and forget, never blocks the checker. */
+(function () {
+  try {
+    if (!sessionStorage.getItem("ofv1")) {
+      sessionStorage.setItem("ofv1", "1");
+      var bq = "https://api.onchainforensics.dev/functions/pageBeacon?k=rugcheck&p=" +
+        encodeURIComponent(location.pathname) + "&r=" +
+        encodeURIComponent(document.referrer ? (document.referrer.split("/")[2] || "") : "");
+      fetch(bq, { method: "GET", keepalive: true, mode: "cors" }).catch(function () {});
+    }
+  } catch (e) {}
+})();
+
+/* Recently downgraded: the public alerts feed, rendered as checks you can run. */
+(function () {
+  var box = document.getElementById("recent");
+  if (!box) return;
+  fetch("https://api.onchainforensics.dev/functions/alertsFeed?days=14&limit=8")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var ev = (d && d.events) || [];
+      if (!ev.length) {
+        box.innerHTML = '<div class="hint">No full-letter downgrades in the last two weeks. That is the feed being honest, not broken.</div>';
+        return;
+      }
+      var rows = ev.map(function (e) {
+        var a = String(e.address || "");
+        var c = String(e.chain || "");
+        var link = "/rug-check.html?address=" + encodeURIComponent(a) + "&chain=" + encodeURIComponent(c);
+        var when = String(e.detected_at || "").slice(0, 10);
+        return "<tr><td><b>" + esc(e.symbol || a.slice(0, 10)) + "</b></td>" +
+          "<td><code>" + esc(e.prev_grade || "?") + "</code> &rarr; <code>" + esc(e.grade || "?") + "</code></td>" +
+          "<td>" + esc(c) + "</td><td>" + esc(e.score) + "/100</td><td>" + esc(when) + "</td>" +
+          '<td><a href="' + link + '">check now</a></td></tr>';
+      }).join("");
+      box.innerHTML = '<table><tr><th>Token</th><th>Grade</th><th>Chain</th><th>Score</th><th>Detected</th><th></th></tr>' + rows + "</table>" +
+        '<div class="hint">Full feed, JSON and RSS: <a href="/alerts-feed.html">grade change feed</a>. Watch up to three contracts by email for free on the <a href="/alerts.html">alerts page</a>.</div>';
+    })
+    .catch(function () {
+      box.innerHTML = '<div class="hint">The feed did not answer just now. <a href="/alerts-feed.html">Open it directly</a>.</div>';
+    });
 })();
 </script>
 </body>
