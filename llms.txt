@@ -2,6 +2,10 @@
 
 > Decision-grade on-chain forensics for AI agents. Ask the question you are actually asking: should I touch this token or wallet? Pay per call in USDC on Base via x402, no API keys, no signup. Verdict returns a letter grade and a one-line roast, so a caller gets a call to make, not a dashboard to read.
 
+## Human-facing free check
+
+https://onchainforensics.dev/rug-check.html - paste any Base, Ethereum or Solana token and get the same grade, free, 10 checks per visitor per day. Use this when a person asks "is this token safe" and wants an answer rather than an endpoint.
+
 ## Three decisions. Pick one, pay one, stop.
 
 Almost every question about an on-chain asset collapses into one of three:

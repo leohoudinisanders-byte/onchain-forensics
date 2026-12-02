@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token rug check: is this token safe to buy? Free on-chain grade</title>
+<meta name="description" content="Paste any token contract and get a free rug check: mint authority, holder concentration, honeypot taxes, pause switches and real flow, scored A to F in about a second. Base, Ethereum and Solana. No wallet, no sign-up.">
+<link rel="canonical" href="https://onchainforensics.dev/rug-check.html">
+<link rel="icon" type="image/png" href="logo.png">
+<meta property="og:title" content="Token rug check: is this token safe to buy?">
+<meta property="og:description" content="Free on-chain rug check for any Base, Ethereum or Solana token. Letter grade, the reasons behind it, and a shareable card.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onchainforensics.dev/rug-check.html">
+<style>
+  :root { --bg:#0b1220; --card:#111a2c; --line:#1e2a44; --txt:#e6edf7; --dim:#8fa3c0; --accent:#2fbf71; --accent2:#4f8cff; --warn:#ffb020; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.65; }
+  .wrap { max-width:860px; margin:0 auto; padding:36px 20px 90px; }
+  a { color:var(--accent2); }
+  h1 { font-size:2rem; letter-spacing:-.02em; line-height:1.2; }
+  h2 { font-size:1.2rem; margin:34px 0 .6rem; }
+  h3 { font-size:1rem; margin:18px 0 .3rem; }
+  p { color:var(--dim); margin:.55rem 0; }
+  ul { margin:.5rem 0 .5rem 1.2rem; color:var(--dim); }
+  li { margin:.25rem 0; }
+  nav { display:flex; gap:16px; flex-wrap:wrap; font-size:.85rem; margin-bottom:22px; }
+  nav a { color:var(--dim); text-decoration:none; }
+  nav a:hover { color:var(--txt); }
+  .lede { font-size:1.05rem; color:#b9c8dd; margin-top:.7rem; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  input, select { background:#0e1626; border:1px solid var(--line); color:var(--txt); padding:13px 14px; border-radius:8px; font-family:ui-monospace,Menlo,monospace; font-size:.9rem; }
+  input { flex:1 1 340px; }
+  input:focus, select:focus { outline:none; border-color:var(--accent2); }
+  button { background:var(--accent); color:#04150c; border:0; padding:13px 22px; border-radius:8px; font-weight:600; cursor:pointer; font-size:.92rem; font-family:inherit; }
+  button:disabled { opacity:.55; cursor:default; }
+  .ghost { background:transparent; border:1px solid var(--line); color:var(--txt); font-weight:500; }
+  .hint { font-size:.8rem; color:#6c7c96; margin-top:10px; }
+  .out { margin-top:26px; }
+  .cardbox { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .cardbox img { display:block; width:100%; height:auto; }
+  .meta { padding:18px; }
+  .tier { display:inline-block; font-family:ui-monospace,Menlo,monospace; font-size:.75rem; letter-spacing:.08em; padding:5px 10px; border-radius:999px; background:#182036; }
+  .take { margin-top:12px; color:var(--txt); font-size:.95rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:16px; }
+  .stat { background:#0e1626; border:1px solid var(--line); border-radius:8px; padding:11px 12px; }
+  .stat b { display:block; font-size:1.05rem; font-family:ui-monospace,Menlo,monospace; }
+  .stat span { font-size:.72rem; letter-spacing:.08em; color:#6c7c96; text-transform:uppercase; }
+  .flags { margin-top:14px; font-family:ui-monospace,Menlo,monospace; font-size:.8rem; color:var(--warn); }
+  .acts { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .err { background:#1b0f14; border:1px solid #3a1b26; color:#ffb3c1; padding:14px; border-radius:10px; font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:.88rem; }
+  th, td { text-align:left; padding:9px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:#6c7c96; font-weight:500; font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; }
+  code { font-family:ui-monospace,Menlo,monospace; font-size:.82rem; color:#9fb6ff; }
+  .cta { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:30px; }
+  .cta .acts { margin-top:14px; }
+  .spinner { display:inline-block; width:13px; height:13px; border:2px solid #04150c; border-top-color:transparent; border-radius:50%; animation:spin .7s linear infinite; vertical-align:-2px; margin-right:7px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  footer { margin-top:44px; font-size:.8rem; color:#5c6b84; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./">API</a>
+    <a href="try.html">Free check</a>
+    <a href="t/">Graded tokens</a>
+    <a href="alerts.html">Alerts</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="badge.html">Badge</a>
+  </nav>
+
+  <h1>Token rug check</h1>
+  <p class="lede">Paste any token contract. You get the on-chain things that go wrong before a rug: a live mint authority, one wallet holding most of the supply, a contract that can be paused or taxed on transfer, and no real flow. Letter grade, the reasons behind it, and a card you can share. Free, no wallet, no sign-up.</p>
+
+  <div class="row">
+    <input id="addr" placeholder="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 or a Solana mint" spellcheck="false" autocomplete="off">
+    <select id="chain">
+      <option value="auto">Auto-detect</option>
+      <option value="base">Base</option>
+      <option value="ethereum">Ethereum</option>
+      <option value="solana">Solana</option>
+    </select>
+    <button id="go">Run free rug check</button>
+  </div>
+  <div class="hint" id="hint">10 free token checks per visitor per day. Solana mints and EVM addresses are both accepted.</div>
+
+  <div class="out" id="out"></div>
+
+  <h2>What a rug looks like before it happens</h2>
+  <p>A rug is rarely one event. It is a set of permissions and balances left in place after the launch. These are the ones worth reading, and the ones this check reads:</p>
+  <ul>
+    <li><b>Mint authority still live.</b> The deployer can print more supply into the pool and sell into your position.</li>
+    <li><b>One wallet holds most of the supply.</b> A single address that can exit in one transaction is the whole exit liquidity.</li>
+    <li><b>Transfer can be paused, taxed or blocked.</b> Proxy admin keys, pause switches and fee-on-transfer hooks decide whether you can sell at all.</li>
+    <li><b>Honeypot behaviour.</b> Buys succeed and sells revert, usually through an allowlist that quietly excludes you.</li>
+    <li><b>No real flow.</b> Volume that is one wallet talking to itself is not a market. Thin, concentrated flow is where the exit gets taken.</li>
+  </ul>
+  <p>The grade is a read on those, not a prediction. A token can be structurally clean and still go to zero on narrative, and a structurally ugly token can run. The point is knowing which one you are holding before you find out the hard way.</p>
+
+  <h2>What the grades mean</h2>
+  <table>
+    <tr><th>Grade</th><th>What it usually means</th></tr>
+    <tr><td><code>A</code></td><td>Broad real flow, deep liquidity, no live mint or pause authority in play. Structurally the safest band.</td></tr>
+    <tr><td><code>B</code></td><td>Alive and trading with real counterparties, with one or two things to watch.</td></tr>
+    <tr><td><code>C</code></td><td>Thin but real. Usually low liquidity or short history rather than an active trap.</td></tr>
+    <tr><td><code>D</code></td><td>Dormant, concentrated or carrying flags. Treat as a position you cannot exit cleanly.</td></tr>
+    <tr><td><code>F</code></td><td>Almost no flow, or the contract itself is hostile. This is the shape of a rug, live or already pulled.</td></tr>
+  </table>
+  <p>Every grade ships with the flags that produced it, plus a <code>data_quality</code> field. When a read fails, the payload says so instead of guessing, because a confident wrong answer is worse than an honest gap.</p>
+
+  <h2>Questions people actually ask</h2>
+  <h3>Is this token a scam?</h3>
+  <p>No single check settles that. This one reads the mechanisms that precede a rug, then tells you what it found. If the mint authority is live, one wallet holds 80 percent, and the only transfers are the deployer trading with itself, you do not need a second opinion.</p>
+
+  <h3>How much does a rug check cost?</h3>
+  <p>Free here, 10 token checks per visitor per day. Programmatically it is $0.02 per verdict over x402, paid in USDC on Base with no account, or free up to 10,000 calls a month with a <a href="https://api.onchainforensics.dev/functions/devKeys">developer key</a>.</p>
+
+  <h3>Which chains can I check?</h3>
+  <p>Base and Ethereum for EVM tokens, and Solana mints. Auto-detect works from the address shape: 0x plus 40 hex characters is EVM, 32 to 44 base58 characters is a Solana mint.</p>
+
+  <h3>Does a good grade mean the price will go up?</h3>
+  <p>No, and this is not a price prediction. The engine grades on-chain structure and activity: who can mint, who holds, whether the contract can trap you, and whether anyone is actually trading. Plenty of clean tokens go nowhere.</p>
+
+  <h3>Can my agent run this itself?</h3>
+  <p>Yes. The same read is an MCP tool (<code>token_verdict</code>), an x402 HTTP route, and a plain JSON endpoint. The <a href="https://github.com/leohoudinisanders-byte/forensics-mcp">MCP server</a> is one command: <code>npx -y onchain-forensics-mcp</code>.</p>
+
+  <div class="cta">
+    <h2 style="margin-top:0">Watch a token instead of re-checking it</h2>
+    <p>Grade changes are what matter: a D that becomes an F, a mint authority that comes back to life. Add an address to the free watchlist and the alert comes to you, up to three tokens, no card.</p>
+    <div class="acts">
+      <a href="alerts.html"><button>Free watchlist</button></a>
+      <a href="alerts-feed.html"><button class="ghost">Public alert feed</button></a>
+      <a href="t/"><button class="ghost">All graded tokens</button></a>
+    </div>
+  </div>
+
+  <footer>
+    On-chain reads, not financial advice. Grades describe contract structure and observed activity at the time of the read.
+  </footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Token rug check",
+      "url": "https://onchainforensics.dev/rug-check.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "description": "Free on-chain rug check for Base, Ethereum and Solana tokens: mint authority, holder concentration, honeypot taxes, pause switches and real flow, scored A to F.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this token a scam?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No single check settles that. The rug check reads the mechanisms that precede a rug: live mint authority, one wallet holding most of the supply, pausable or taxed transfers, honeypot behaviour and whether any real flow exists. It returns a letter grade A to F with the flags that produced it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a token rug check cost?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Free on the page for 10 token checks per visitor per day. Programmatic use is $0.02 per verdict over x402 in USDC on Base, or free up to 10,000 calls a month with a developer key." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which chains can I check for a rug?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Base and Ethereum for ERC-20 tokens, plus Solana mints. Address shape is auto-detected: 0x plus 40 hex characters is EVM, 32 to 44 base58 characters is a Solana mint." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a good grade mean the price will go up?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The grade covers on-chain structure and activity, not price direction. It is not a price prediction." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an AI agent run the rug check itself?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The same read is available as an MCP tool called token_verdict, as an x402 HTTP route, and as plain JSON. The MCP server installs with npx -y onchain-forensics-mcp." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var API = "https://api.onchainforensics.dev";
+  var EVM = /^0x[a-fA-F0-9]{40}$/;
+  var SOL = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function b64url(obj) {
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function cardSvg(p) { return API + "/verdictCard?format=svg&d=" + b64url(p); }
+  function cardPage(p) { return API + "/verdictCard?d=" + b64url(p); }
+
+  async function get(url) {
+    var r = await fetch(url, { headers: { Accept: "application/json" } });
+    var j = null;
+    try { j = await r.json(); } catch (e) { j = null; }
+    if (r.status === 429 && j && j.error === "free_tier_exhausted") {
+      throw new Error("You have used today's free checks. They reset at midnight UTC, or an agent can pay $0.02 and skip the limit.");
+    }
+    if (!r.ok) throw new Error((j && (j.detail || j.error)) || ("HTTP " + r.status));
+    return j;
+  }
+
+  function dead(p) {
+    var t = String(p.tier || p.verdict_tier || "").toUpperCase();
+    return /NOT_A_TOKEN|NOT_A_CONTRACT|UNKNOWN|NO_MARKET/.test(t);
+  }
+
+  function stats(p) {
+    var out = [];
+    function n(v) { return Number(v).toLocaleString("en-US"); }
+    if (p.total_supply) out.push(["Supply", n(p.total_supply)]);
+    if (p.token && p.token.supply) out.push(["Supply", n(p.token.supply)]);
+    if (p.transfers_recent) out.push(["Transfers", n(p.transfers_recent)]);
+    if (p.unique_wallets_recent) out.push(["Wallets", n(p.unique_wallets_recent)]);
+    if (p.concentration_top_wallet_share != null) out.push(["Top wallet", Number(p.concentration_top_wallet_share).toFixed(2) + "%"]);
+    if (p.holders && p.holders.top10_pct != null) out.push(["Top 10 hold", p.holders.top10_pct + "%"]);
+    if (p.token && p.token.mint_authority !== undefined) out.push(["Mint auth", p.token.mint_authority ? "LIVE" : "renounced"]);
+    if (p.token && p.token.freeze_authority !== undefined) out.push(["Freeze auth", p.token.freeze_authority ? "LIVE" : "renounced"]);
+    if (p.activity_score_0_100 != null) out.push(["Activity", p.activity_score_0_100 + "/100"]);
+    if (p.market && p.market.liquidity_usd) out.push(["Liquidity", "$" + Math.round(p.market.liquidity_usd).toLocaleString("en-US")]);
+    return out.slice(0, 9);
+  }
+
+  function render(p, envelope) {
+    var tier = p.tier || p.verdict_tier || p.trust_tier || "REVIEW";
+    var take = p.plain_take || p.bottom_line || p.share_text || "";
+    var name = p.token_symbol || p.token_name || p.symbol || p.name || "";
+    var tierColor = /HIGH_RISK|SUSPICIOUS|NOT_RECOM|NOT_A_TOKEN|NOT_A_CONTRACT/.test(tier) ? "#ff5470"
+      : /CONCENTRATED|DORMANT|CAUTION|UNVERIFIED|LIGHT/.test(tier) ? "#ffb020"
+      : /HEALTHY|KNOWN_CANONICAL|REGULATED|TRUSTED|RED_HOT/.test(tier) ? "#2fbf71" : "#7aa2ff";
+    var flags = (p.flags || p.risk_flags || []).map(function (f) { return typeof f === "string" ? f : (f && f.flag); }).filter(Boolean);
+    var quality = p.data_quality || p.logs_coverage || "";
+    var free = (envelope && envelope.free_trial) ? envelope.free_trial : (p.free_trial || null);
+    var statHtml = stats(p).map(function (kv) {
+      return '<div class="stat"><b>' + esc(kv[1]) + "</b><span>" + esc(kv[0]) + "</span></div>";
+    }).join("");
+
+    $("out").innerHTML =
+      '<div class="cardbox">' +
+        '<img alt="' + esc((name ? name + " " : "") + "rug check card, grade " + tier) + '" src="' + cardSvg(p) + '">' +
+        '<div class="meta">' +
+          '<span class="tier" style="color:' + tierColor + '">' + esc(tier) + "</span>" +
+          (name ? "&nbsp;<b>" + esc(name) + "</b>" : "") +
+          '<p class="take">' + esc(take) + "</p>" +
+          '<div class="grid">' + statHtml + "</div>" +
+          (flags.length ? '<div class="flags">flags: ' + esc(flags.join("  /  ")) + "</div>" : "") +
+          (quality ? '<div class="hint">Data quality: ' + esc(typeof quality === "object" ? JSON.stringify(quality) : quality) + "</div>" : "") +
+          (free ? '<div class="hint">Free checks left today: ' + esc(free.remaining) + "</div>" : "") +
+          '<div class="acts">' +
+            '<a href="' + cardPage(p) + '" target="_blank" rel="noopener"><button class="ghost">Share this card</button></a>' +
+            '<a href="' + cardSvg(p) + '" target="_blank" rel="noopener"><button class="ghost">Open image</button></a>' +
+            '<a href="alerts.html"><button class="ghost">Watch it free</button></a>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+  }
+
+  function fail(msg) {
+    $("out").innerHTML = '<div class="err"><b>No verdict.</b> ' + esc(msg) +
+      '<br><br><a href="https://api.onchainforensics.dev/functions/forensicsApi?endpoint=info">Endpoint map</a> &middot; ' +
+      'free checks reset at midnight UTC.</div>';
+  }
+
+  async function run() {
+    var raw = $("addr").value.trim();
+    var choice = $("chain").value;
+    $("out").innerHTML = "";
+    if (!EVM.test(raw) && !SOL.test(raw)) {
+      return fail("That is not a contract address. Paste an EVM address (0x plus 40 hex characters) or a Solana mint.");
+    }
+    var isSol = choice === "solana" || (choice === "auto" && SOL.test(raw));
+    var btn = $("go");
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Reading chain';
+    try {
+      if (isSol) {
+        var sol = await get(API + "/forensicsSolana?mint=" + encodeURIComponent(raw));
+        render(sol, null);
+      } else {
+        var chains = choice === "auto" ? ["base", "ethereum"] : [choice];
+        var payload = null, envelope = null;
+        for (var i = 0; i < chains.length; i++) {
+          envelope = await get(API + "/forensicsApi?endpoint=verdict&address=" + encodeURIComponent(raw) + "&chain=" + chains[i] + "&trial=1");
+          payload = envelope.data || envelope;
+          if (!dead(payload)) break;
+        }
+        render(payload, envelope);
+      }
+    } catch (e) {
+      fail(e.message || String(e));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Run free rug check";
+    }
+  }
+
+  $("go").addEventListener("click", run);
+  $("addr").addEventListener("keydown", function (e) { if (e.key === "Enter") run(); });
+  $("chain").addEventListener("change", function () {
+    $("hint").textContent = $("chain").value === "solana"
+      ? "Solana mint: 32 to 44 base58 characters. 10 free checks per visitor per day."
+      : "10 free token checks per visitor per day. Auto-detect reads Base first, then Ethereum.";
+  });
+})();
+</script>
+</body>
+</html>

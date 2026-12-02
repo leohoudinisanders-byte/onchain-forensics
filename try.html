@@ -76,35 +76,17 @@
     <p>Same reads, machine-payable, no account. Your agent gets an HTTP 402 with the price, pays in USDC on Base, retries once.</p>
     <table>
       <tr><th>Route</th><th>What it returns</th><th>Price</th></tr>
-      <tr><td><code>?endpoint=verdict</code></td><td>Activity window, smart-money concentration, mints and burns, verdict tier, letter grade and roast, plain take</td><td>$0.02</td></tr>
-      <tr><td><code>?endpoint=deployer</code></td><td>Deploying address, creation tx and block, deployer wallet age and tx count, OFAC screen, launch window</td><td>$0.05</td></tr>
-      <tr><td><code>?endpoint=trust</code></td><td>One-word trust enum plus reason codes and the checks that ran</td><td>$0.02</td></tr>
+      <tr><td><code>?endpoint=verdict</code></td><td>Letter grade, verdict tier, activity window, concentration, mints and burns, one-line roast and plain take</td><td>$0.02</td></tr>
       <tr><td><code>?endpoint=settlesafe</code></td><td>Pre-trade asset screen: canonical check, counterparty trust, settle pass or fail</td><td>$0.02</td></tr>
-      <tr><td><code>?endpoint=wallet</code></td><td>Wallet trust tier, funding history, bait-wallet detection</td><td>$0.05</td></tr>
+      <tr><td><code>?endpoint=trust</code></td><td>One-word trust enum plus reason codes and the checks that ran</td><td>$0.02</td></tr>
       <tr><td><code>?endpoint=token</code></td><td>Supply audit: mints, burns, transfer counts, holders</td><td>$0.05</td></tr>
-      <tr><td><code>?endpoint=registry</code></td><td>Canonical check against the verified registry: alias, chain, known-external. No RPC.</td><td>$0.01</td></tr>
-<tr><td><code>?endpoint=supply</code></td><td>Total supply, decimals, 24h supply change, issuer-moved flag.</td><td>$0.01</td></tr>
-<tr><td><code>?endpoint=activity</code></td><td>Transfers, unique wallets, velocity, largest transfer, exact window.</td><td>$0.01</td></tr>
-<tr><td><code>?endpoint=holders</code></td><td>Top holders with share of supply, sampling method stated.</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=mints</code></td><td>Mint events with amounts and destination wallets, window total.</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=burns</code></td><td>Burn events with amounts and sending wallets, window total.</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=transfers</code></td><td>20 largest transfers with counterparties, per-address volume, mint/burn legs</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=contract</code></td><td>Proxy type, implementation, admin, owner, pause state, deployment window</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=walletflows</code></td><td>USDC in/out, top counterparties, net flow, nonce over an exact window</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=equity</code></td><td>Issuer, underlying, on-chain share supply, controls (Backed xStocks, Dinari)</td><td>$0.03</td></tr>
-<tr><td><code>?endpoint=equityverdict</code></td><td>Issuer verification plus full activity verdict for a tokenized equity</td><td>$0.03</td></tr>
-<tr><td><code>?endpoint=equitysettlesafe</code></td><td>Pre-trade pass/fail for tokenized-stock pairs</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=walletage</code></td><td>First-seen block and time, age in days, first send, lifetime tx count, never sent</td><td>$0.01</td></tr>
-<tr><td><code>?endpoint=walletfunding</code></td><td>First funding block, funder, asset, amount, contract or wallet, funding depth</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=walletcounterparties</code></td><td>Top counterparties by volume, share, in/out counts, contract status, cluster hints</td><td>$0.05</td></tr>
-<tr><td><code>?endpoint=walletrisk</code></td><td>OFAC screen on the wallet and its peers, bait pattern, contract check, risk tier</td><td>$0.05</td></tr>
-<tr><td><code>?endpoint=solanaholders</code></td><td>Top 20 SPL accounts with resolved owners and share of supply</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=solanaauthorities</code></td><td>Mint and freeze authorities, SPL vs Token-2022, transfer hooks and fees</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=solanaliquidity</code></td><td>Jupiter quotes at $100 and $1,000, price impact, deepest pool and depth</td><td>$0.02</td></tr>
-<tr><td><code>?endpoint=solanalaunch</code></td><td>Mint age and basis, first pool, top-10 concentration, launch flags</td><td>$0.03</td></tr>
-<tr><td><code>?endpoint=derivs</code></td><td>Perp funding per 8h and annualized, open interest, venue spread for BTC/ETH/SOL</td><td>$0.05</td></tr>
-<tr><td><code>?endpoint=options</code></td><td>Open interest, put/call ratio, ATM IV and wing skew by expiry for BTC/ETH</td><td>$0.05</td></tr>
-<tr><td><code>/functions/verdictCard</code></td><td>The card on this page, as a shareable SVG or social-preview link</td><td>free</td></tr>
+      <tr><td><code>?endpoint=wallet</code></td><td>Wallet trust tier, funding history, bait-wallet detection</td><td>$0.05</td></tr>
+      <tr><td><code>?endpoint=memo</code></td><td>Does this payment memo reference real value: asset verification and activity fallback</td><td>$0.25</td></tr>
+      <tr><td><code>?endpoint=sweep</code></td><td>Portfolio sweep: what a wallet actually holds, verified per asset</td><td>$0.25</td></tr>
+      <tr><td><code>verdictFast</code></td><td>Cached verdict read, free once per visitor per day</td><td>$0.001</td></tr>
+      <tr><td><code>verdictBatch</code></td><td>Up to 500 addresses screened in one paid call</td><td>$1 to $10</td></tr>
+      <tr><td><code>alertsSubscribe</code></td><td>Grade-change alerts on your watchlist, 30 or 90 days</td><td>$29 / $75</td></tr>
+      <tr><td><code>/functions/verdictCard</code></td><td>The card on this page, as a shareable SVG or social-preview link</td><td>free</td></tr>
       <tr><td><code>/functions/forensicsSolana</code></td><td>Solana mint forensics: authorities, top-holder concentration, activity</td><td>free preview</td></tr>
     </table>
     <div class="acts">
