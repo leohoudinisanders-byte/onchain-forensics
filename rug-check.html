@@ -359,6 +359,11 @@
 (function () {
   var box = document.getElementById("recent");
   if (!box) return;
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
   fetch("https://api.onchainforensics.dev/functions/alertsFeed?days=14&limit=8")
     .then(function (r) { return r.json(); })
     .then(function (d) {
