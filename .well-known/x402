@@ -305,7 +305,7 @@
    "resource": "https://api.onchainforensics.dev/functions/alertsSubscribe",
    "type": "http",
    "x402Version": 2,
-   "description": "Watchlist alerts by email: get told when a contract you watch changes grade. Free tier is one email and up to three contracts and is never charged. Paid is $20 for 30 days or $50 for 90 days, paid in USDC on Base: send plan=month or plan=quarter plus the buyer email. Paying again with the same email extends the subscription.",
+   "description": "Watchlist alerts by email: get told when a contract you watch changes grade. Free tier is one email and up to three contracts and is never charged. Paid is $25 for 30 days or $50 for 90 days, paid in USDC on Base: send plan=month or plan=quarter plus the buyer email. Paying again with the same email extends the subscription.",
    "tags": [
     "alerts",
     "watchlist",
@@ -319,7 +319,7 @@
      "scheme": "exact",
      "network": "eip155:8453",
      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-     "amount": "20000000",
+     "amount": "25000000",
      "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
      "maxTimeoutSeconds": 60,
      "extra": {
@@ -330,7 +330,7 @@
    ],
    "plans": {
     "month": {
-     "price_usd": 20,
+     "price_usd": 25,
      "days": 30
     },
     "quarter": {
@@ -463,7 +463,7 @@
    "plans": [
     {
      "plan": "month",
-     "price_usd": 20,
+     "price_usd": 25,
      "days": 30
     },
     {
@@ -495,7 +495,7 @@
    "wallet": "$0.05",
    "memo": "$0.25",
    "sweep": "$0.25",
-   "alerts": "$20 / 30 days or $50 / 90 days"
+   "alerts": "$25 / 30 days or $50 / 90 days"
   },
   "retired_count": 27
  }

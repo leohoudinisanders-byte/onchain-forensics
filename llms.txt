@@ -60,7 +60,7 @@ A grade is only useful if it reaches you when it changes. Two free surfaces, one
 - Public grade-change feed, no key: GET /functions/alertsFeed?days=3&chain=base|ethereum&limit=50
   Every token the engine downgraded, with the grade it moved from and to. Add &format=rss for a
   reader feed. Human page: https://onchainforensics.dev/alerts-feed.html
-- Paid: $20 per 30 days, $50 per 90, raises the watchlist to 50 contracts and adds same-day mail
+- Paid: $25 per 30 days, $50 per 90, raises the watchlist to 50 contracts and adds same-day mail
   on a full-grade drop or a hard red flag. POST /functions/alertsSubscribe with the same email;
   paying again extends rather than stacking.
 - MCP agents: the watch_token tool in onchain-forensics-mcp wraps the free tier in one call.

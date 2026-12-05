@@ -49,7 +49,7 @@
         '<button type="submit">Watch ' + short + "</button>" +
       "</form>" +
       '<p class="wm" role="status"></p>' +
-      '<p class="wf">Need fifty contracts and same-day mail when a grade drops? <a href="/alerts.html">$20 for 30 days</a>. Or feed the whole grade-change stream to an agent: <a href="/alerts-feed.html">public feed</a>.</p>' +
+      '<p class="wf">Need fifty contracts and same-day mail when a grade drops? <a href="/alerts.html">$25 for 30 days</a>. Or feed the whole grade-change stream to an agent: <a href="/alerts-feed.html">public feed</a>.</p>' +
     "</div>";
 
   var form = mount.querySelector("form");
