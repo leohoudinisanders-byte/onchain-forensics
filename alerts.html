@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get pinged when a token you hold gets downgraded · On-chain Forensics</title>
-<meta name="description" content="Free: watch three contracts, one email a day when one gets riskier. $29 for 30 days: fifty contracts plus same-day alerts on grade drops and red flags. Paid in USDC over x402, no account.">
+<meta name="description" content="Free: watch three contracts, one email a day when one gets riskier. $20 for 30 days: fifty contracts plus same-day alerts on grade drops and red flags. Paid in USDC over x402, no account.">
 <style>
   :root{--ink:#1a1815;--muted:#6b6660;--line:#e6e2dc;--bg:#faf9f7;--good:#1a7f4b;--bad:#a3321f}
   body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -49,7 +49,7 @@
     </div>
     <div class="card">
       <span class="tag">Paid · USDC on Base</span>
-      <b>$29</b> / 30 days<span>Fifty contracts, plus same-day mail when a watched token drops a full grade or a hard red flag appears. $75 for 90 days.</span>
+      <b>$20</b> / 30 days<span>Fifty contracts, plus same-day mail when a watched token drops a full grade or a hard red flag appears. $50 for 90 days.</span>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
 <pre>curl -X POST "https://api.onchainforensics.dev/functions/alertsSubscribe" \
   -H "Content-Type: application/json" \
   -d '{"email":"you@example.com","plan":"month","watchlist":["0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"]}'</pre>
-  <p class="sub" style="font-size:15px">That returns a 402 challenge for $29.00. Pay it with any x402 client and you get back an <code>alerts_key</code> and an <code>expires_at</code>. Check status any time:</p>
+  <p class="sub" style="font-size:15px">That returns a 402 challenge for $20.00. Pay it with any x402 client and you get back an <code>alerts_key</code> and an <code>expires_at</code>. Check status any time:</p>
 <pre>curl -X POST "https://api.onchainforensics.dev/functions/alertsSubscribe" \
   -H "Content-Type: application/json" -H "X-Alerts-Key: fxa_..." \
   -d '{"action":"status"}'</pre>
