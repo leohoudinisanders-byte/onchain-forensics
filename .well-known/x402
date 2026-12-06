@@ -2,7 +2,7 @@
  "x402Version": 2,
  "serviceName": "On-chain Forensics",
  "operator": "Leo Sanders",
- "description": "Due-diligence forensics for AI agents, pay-per-call over x402 v2 in USDC on Base. 36 routes: prepaid credit packs from $1.00 (pack25 $25 grants $27.50 of credit, pack100 $100 grants $120), cached verdict cards at $0.001, batch screening of 25 tokens for $1.00, live verdicts and settle-safe screens at $0.02, wallet risk and token profiles at $0.05, composed memos at $0.25. Free trial served before payment, no API key, no signup.",
+ "description": "Due-diligence forensics for AI agents, pay-per-call over x402 v2 in USDC on Base. 36 routes: prepaid credit packs from $1.00 (pack25 $25 grants $27.50 of credit, pack100 $100 grants $120), cached verdict cards at $0.001, batch screening of 25 tokens for $0.35, live verdicts and settle-safe screens at $0.02, wallet risk and token profiles at $0.05, composed memos at $0.25. Free trial served before payment, no API key, no signup.",
  "homepage": "https://onchainforensics.dev",
  "docs": "https://onchainforensics.dev/llms.txt",
  "openapi": "https://onchainforensics.dev/openapi.json",
@@ -157,7 +157,7 @@
    "resource": "https://api.onchainforensics.dev/functions/verdictBatch",
    "type": "http",
    "x402Version": 2,
-   "description": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $1.00, 100 for $3.00, 250 for $6.00, 500 for $10.00 (2.0 to 4.0 cents per token, one signature instead of hundreds). Price is set by how many addresses you send; the bare-URL challenge quotes the $1.00 entry tier.",
+   "description": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $0.35, 100 for $1.00, 250 for $2.00, 500 for $3.00 (0.6 to 1.4 cents per token, one signature instead of hundreds, and cheaper per token than the $0.02 single verdict). Price is set by how many addresses you send; the bare-URL challenge quotes the $0.35 entry tier.",
    "tags": [
     "batch-screen",
     "cached-verdicts",
@@ -169,7 +169,7 @@
      "scheme": "exact",
      "network": "eip155:8453",
      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-     "amount": "1000000",
+     "amount": "350000",
      "payTo": "0x8EBf296c6273760ed9604C428f7EC13255E46fb9",
      "maxTimeoutSeconds": 60,
      "extra": {
@@ -488,7 +488,7 @@
   "sells": {
    "verdict": "$0.02",
    "cached_verdict": "$0.001",
-   "batch": "$1.00 for 25 up to $10.00 for 500",
+   "batch": "$0.35 for 25 up to $3.00 for 500",
    "settlesafe": "$0.02",
    "trust": "$0.02",
    "token": "$0.05",

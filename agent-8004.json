@@ -45,7 +45,7 @@
       "name": "batch",
       "endpoint": "https://api.onchainforensics.dev/functions/verdictBatch",
       "price_usd": "3.00-10.00",
-      "description": "Screen 25 to 500 tokens from cache. Ladder: 25/$1.00, 100/$3.00, 250/$6.00, 500/$10.00."
+      "description": "Screen 25 to 500 tokens from cache. Ladder: 25/$0.35, 100/$1.00, 250/$2.00, 500/$3.00."
     },
     {
       "name": "free embeddable badge",
