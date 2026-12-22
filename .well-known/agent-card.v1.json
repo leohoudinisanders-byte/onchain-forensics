@@ -24,7 +24,7 @@
     "x402": {
       "httpAuthSecurityScheme": {
         "scheme": "x402",
-        "description": "Live grading of an ungraded token is paid in USDC on Base at $0.02 per call. Cached context answers are free."
+        "description": "Live grading of an ungraded token is paid in USDC on Base at $0.005 per call. Cached context answers are free."
       }
     }
   },

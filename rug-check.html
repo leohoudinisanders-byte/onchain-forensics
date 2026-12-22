@@ -118,7 +118,7 @@
   <p>No single check settles that. This one reads the mechanisms that precede a rug, then tells you what it found. If the mint authority is live, one wallet holds 80 percent, and the only transfers are the deployer trading with itself, you do not need a second opinion.</p>
 
   <h3>How much does a rug check cost?</h3>
-  <p>Free here, one cached read per visitor per day. Beyond that a developer key covers 10,000 calls a month free, and over x402 a fresh verdict is $0.02 in USDC on Base with no account. Grab the key at <a href="https://api.onchainforensics.dev/functions/devKeys">api.onchainforensics.dev/functions/devKeys</a>.</p>
+  <p>Free here, one cached read per visitor per day. Beyond that a developer key covers 10,000 calls a month free, and over x402 a fresh verdict is $0.005 in USDC on Base with no account. Grab the key at <a href="https://api.onchainforensics.dev/functions/devKeys">api.onchainforensics.dev/functions/devKeys</a>.</p>
 
   <h3>Which chains can I check?</h3>
   <p>Base and Ethereum for EVM tokens, and Solana mints. Auto-detect works from the address shape: 0x plus 40 hex characters is EVM, 32 to 44 base58 characters is a Solana mint.</p>
@@ -168,7 +168,7 @@
         {
           "@type": "Question",
           "name": "How much does a token rug check cost?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Free on the page for one cached read per visitor per day. A developer key covers 10,000 calls a month free, and a fresh verdict over x402 is $0.02 in USDC on Base." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Free on the page for one cached read per visitor per day. A developer key covers 10,000 calls a month free, and a fresh verdict over x402 is $0.005 in USDC on Base." }
         },
         {
           "@type": "Question",
@@ -220,10 +220,10 @@
       throw new Error("The read came back empty (HTTP " + r.status + "). Try again, or use the API directly at api.onchainforensics.dev.");
     }
     if (r.status === 429 && j && j.error === "free_tier_exhausted") {
-      throw new Error("You have used today's free checks. They reset at midnight UTC, or an agent can pay $0.02 and skip the limit.");
+      throw new Error("You have used today's free checks. They reset at midnight UTC, or an agent can pay $0.005 and skip the limit.");
     }
     if (r.status === 402) {
-      throw new Error("This network has spent its free checks for today. A paid read is $0.02 in USDC on Base, or grab a developer key for 10,000 free calls a month at api.onchainforensics.dev/functions/devKeys. Free page checks reset at midnight UTC.");
+      throw new Error("This network has spent its free checks for today. A paid read is $0.005 in USDC on Base, or grab a developer key for 10,000 free calls a month at api.onchainforensics.dev/functions/devKeys. Free page checks reset at midnight UTC.");
     }
     if (!r.ok) throw new Error((j && (j.detail || j.error)) || ("HTTP " + r.status));
     return j;

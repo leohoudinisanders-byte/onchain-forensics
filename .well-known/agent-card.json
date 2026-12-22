@@ -29,7 +29,7 @@
     "x402": {
       "type": "http",
       "scheme": "x402",
-      "description": "Live grading of an ungraded token is paid in USDC on Base (eip155:8453) at $0.02 per call. Cached context answers are free."
+      "description": "Live grading of an ungraded token is paid in USDC on Base (eip155:8453) at $0.005 per call. Cached context answers are free."
     }
   },
   "security": [],

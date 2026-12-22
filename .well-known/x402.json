@@ -14,7 +14,7 @@
     {
       "path": "/functions/forensicsApi",
       "url": "https://api.onchainforensics.dev/functions/forensicsApi",
-      "description": "Main API: info free; verdict/settlesafe $0.02; token/wallet/canton/linea $0.05; memo $0.25-$0.35",
+      "description": "Main API: info free; verdict/settlesafe $0.005; token/wallet/canton/linea $0.01; memo $0.01",
       "scheme": "exact",
       "network": "eip155:8453"
     }
@@ -63,7 +63,7 @@
     {
       "id": "token",
       "question": "Is this token real, alive and safe to touch?",
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "route": "/functions/forensicsVerdict",
       "free_trial": "add trial=1 for free daily calls per IP",
       "answers_in": "one call: grade, risk flags, roast, data_quality"
@@ -71,7 +71,7 @@
     {
       "id": "settlement",
       "question": "Can I accept or settle against this token or wallet right now?",
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "route": "/functions/forensicsSettlesafe",
       "free_trial": "add trial=1 for free daily calls per IP",
       "answers_in": "one call: paused / fee-trap / clawback and an overall pass or fail"
@@ -79,7 +79,7 @@
     {
       "id": "wallet",
       "question": "Does this wallet actually hold what it claims?",
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "route": "/functions/forensicsWallet",
       "free_trial": "add trial=1 for 3 free calls per day per IP",
       "answers_in": "one call: reconciled holdings with an explicit holdings_status"
@@ -91,15 +91,15 @@
     "calls": [
       {
         "route": "/functions/forensicsVerdict",
-        "price_usd": 0.02
+        "price_usd": "0.005"
       },
       {
         "route": "/functions/forensicsSettlesafe",
-        "price_usd": 0.02
+        "price_usd": "0.005"
       },
       {
         "route": "/functions/forensicsMints",
-        "price_usd": 0.02
+        "price_usd": "0.005"
       }
     ]
   },

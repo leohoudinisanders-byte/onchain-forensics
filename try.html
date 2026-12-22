@@ -76,15 +76,15 @@
     <p>Same reads, machine-payable, no account. Your agent gets an HTTP 402 with the price, pays in USDC on Base, retries once.</p>
     <table>
       <tr><th>Route</th><th>What it returns</th><th>Price</th></tr>
-      <tr><td><code>?endpoint=verdict</code></td><td>Letter grade, verdict tier, activity window, concentration, mints and burns, one-line roast and plain take</td><td>$0.02</td></tr>
-      <tr><td><code>?endpoint=settlesafe</code></td><td>Pre-trade asset screen: canonical check, counterparty trust, settle pass or fail</td><td>$0.02</td></tr>
-      <tr><td><code>?endpoint=trust</code></td><td>One-word trust enum plus reason codes and the checks that ran</td><td>$0.02</td></tr>
-      <tr><td><code>?endpoint=token</code></td><td>Supply audit: mints, burns, transfer counts, holders</td><td>$0.05</td></tr>
-      <tr><td><code>?endpoint=wallet</code></td><td>Wallet trust tier, funding history, bait-wallet detection</td><td>$0.05</td></tr>
-      <tr><td><code>?endpoint=memo</code></td><td>Does this payment memo reference real value: asset verification and activity fallback</td><td>$0.25</td></tr>
-      <tr><td><code>?endpoint=sweep</code></td><td>Portfolio sweep: what a wallet actually holds, verified per asset</td><td>$0.25</td></tr>
-      <tr><td><code>verdictFast</code></td><td>Cached verdict read, free once per visitor per day</td><td>$0.001</td></tr>
-      <tr><td><code>verdictBatch</code></td><td>Up to 500 addresses screened in one paid call</td><td>$0.35 to $3</td></tr>
+      <tr><td><code>?endpoint=verdict</code></td><td>Letter grade, verdict tier, activity window, concentration, mints and burns, one-line roast and plain take</td><td>$0.005</td></tr>
+      <tr><td><code>?endpoint=settlesafe</code></td><td>Pre-trade asset screen: canonical check, counterparty trust, settle pass or fail</td><td>$0.005</td></tr>
+      <tr><td><code>?endpoint=trust</code></td><td>One-word trust enum plus reason codes and the checks that ran</td><td>$0.005</td></tr>
+      <tr><td><code>?endpoint=token</code></td><td>Supply audit: mints, burns, transfer counts, holders</td><td>$0.01</td></tr>
+      <tr><td><code>?endpoint=wallet</code></td><td>Wallet trust tier, funding history, bait-wallet detection</td><td>$0.01</td></tr>
+      <tr><td><code>?endpoint=memo</code></td><td>Does this payment memo reference real value: asset verification and activity fallback</td><td>$0.05</td></tr>
+      <tr><td><code>?endpoint=sweep</code></td><td>Portfolio sweep: what a wallet actually holds, verified per asset</td><td>$0.05</td></tr>
+      <tr><td><code>verdictFast</code></td><td>Cached verdict read, free once per visitor per day</td><td>$0.0005</td></tr>
+      <tr><td><code>verdictBatch</code></td><td>Up to 500 addresses screened in one paid call</td><td>$0.01 to $0.50</td></tr>
       <tr><td><code>alertsSubscribe</code></td><td>Grade-change alerts on your watchlist, 30 or 90 days</td><td>$25 / $50</td></tr>
       <tr><td><code>/functions/verdictCard</code></td><td>The card on this page, as a shareable SVG or social-preview link</td><td>free</td></tr>
       <tr><td><code>/functions/forensicsSolana</code></td><td>Solana mint forensics: authorities, top-holder concentration, activity</td><td>free preview</td></tr>
@@ -170,7 +170,7 @@ async function get(url) {
   var j = null;
   try { j = await r.json(); } catch (e) { j = null; }
   if (r.status === 429 && j && j.error === "free_tier_exhausted") {
-    throw new Error("You have used today's free checks of this type. They reset at midnight UTC, or your agent can pay $0.02 and skip the limit.");
+    throw new Error("You have used today's free checks of this type. They reset at midnight UTC, or your agent can pay $0.005 and skip the limit.");
   }
   if (!r.ok) throw new Error((j && (j.detail || j.error)) || ("HTTP " + r.status));
   return j;
@@ -237,35 +237,16 @@ function render(p, envelope) {
 function fail(msg) {
   $("out").innerHTML = '<div class="err"><b>No verdict.</b> ' + esc(msg) + "<br><br>" +
     '<a href="https://api.onchainforensics.dev/functions/forensicsApi?endpoint=info">Endpoint map</a> &middot; ' +
-    "paid routes skip the free limit at $0.02 to $0.25.</div>";
+    "paid routes skip the free limit at $0.005 to $0.05.</div>";
 }
 </script>
 
 <section id="micro" style="margin-top:38px;border:1px solid #1e2733;border-radius:14px;padding:22px;background:#0f141c">
-  <h2 style="font-size:1.15rem;margin:0 0 6px">Single-question reads</h2>
-  <p style="color:#8b98a8;font-size:.93rem;margin:0 0 16px">Six narrow routes, each one question, each its own endpoint. Five free calls per day per visitor. Paste a contract and pick the question.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
-    <input id="m-addr" value="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" spellcheck="false"
-      style="flex:1 1 320px;min-width:260px;background:#0b0f16;border:1px solid #29323f;color:#e8edf4;border-radius:10px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem" />
-    <select id="m-chain" style="background:#0b0f16;border:1px solid #29323f;color:#e8edf4;border-radius:10px;padding:12px 10px;font-size:.86rem">
-      <option value="base">base</option><option value="ethereum">ethereum</option><option value="robinhood">robinhood</option>
-    </select>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button data-micro="registry" class="mbtn">Is it canonical?</button>
-    <button data-micro="supply" class="mbtn">Supply</button>
-    <button data-micro="activity" class="mbtn">Activity window</button>
-    <button data-micro="holders" class="mbtn">Holders</button>
-    <button data-micro="transfers" class="mbtn">Largest transfers</button>
-    <button data-micro="walletflows" class="mbtn">Wallet USDC flows</button>
-    <button data-micro="mints" class="mbtn">Mints</button>
-    <button data-micro="burns" class="mbtn">Burns</button>
-    <button data-micro="contract" class="mbtn">Is it a proxy?</button>
-    <button data-micro="equity" class="mbtn">Equity read</button>
-    <button data-micro="equityverdict" class="mbtn">Equity verdict</button>
-  </div>
+  <h2 style="font-size:1.15rem;margin:0 0 6px">The routes that are still sold</h2>
+  <p style="color:#8b98a8;font-size:.93rem;margin:0 0 6px">The narrow single-question reads were retired on Dec 1, 2026 and now answer 410. What remains is the decision set, repriced as of Dec 22, 2026: verdict $0.005, settlesafe $0.005, trust $0.005, token $0.01, wallet $0.01, memo $0.05, sweep $0.05, cached verdict read $0.0005, and a batch screen from $0.05 for 25 addresses.</p>
+  <p style="color:#8b98a8;font-size:.93rem;margin:0 0 14px">Five free checks per route per day, per visitor. The free checks on this page call verdictFast, the cached read.</p>
   <div id="m-out" style="margin-top:16px;font-size:.93rem;color:#c3ccd8;line-height:1.6"></div>
-  <p style="color:#66707e;font-size:.8rem;margin:14px 0 0">Free tier: 5 calls per route per day. Paid: $0.01 for registry, supply and activity, $0.02 for holders, mints, burns, transfers, contract, walletflows and equitysettlesafe, $0.03 for equity and equityverdict.</p>
+  <p style="color:#66707e;font-size:.8rem;margin:14px 0 0">Free tier: 5 calls per route per day. Paid set: verdict $0.005, settlesafe $0.005, trust $0.005, token $0.01, wallet $0.01, memo $0.05, sweep $0.05, cached read $0.0005.</p>
   <style>
     .mbtn{background:#151d28;border:1px solid #29323f;color:#dbe3ec;border-radius:9px;padding:10px 14px;font-size:.88rem;cursor:pointer}
     .mbtn:hover{background:#1b2532;border-color:#3a4655}

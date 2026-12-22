@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — On-chain Forensics</title>
-<meta name="description" content="Per-call pricing for the On-chain Forensics API: token verdicts $0.02, wallet and token profiles $0.05, memo and sweep $0.25, paid in USDC on Base over x402. Free trial on every route.">
+<meta name="description" content="Per-call pricing for the On-chain Forensics API: token verdicts $0.005, wallet and token profiles $0.01, memo and sweep $0.05, paid in USDC on Base over x402. Free trial on every route.">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
   :root { --bg:#0b1220; --card:#111a2c; --line:#1e2a44; --txt:#e6edf7; --dim:#8fa3c0; --accent:#2fbf71; --accent2:#4f8cff; }
@@ -55,19 +55,14 @@
   <h2>Per-call prices</h2>
   <table>
     <tr><th>Route</th><th>What it answers</th><th>Price</th></tr>
-    <tr><td><code>verdictFast</code></td><td>Cached grade for a token we have already measured</td><td>$0.001</td></tr>
-    <tr><td>Micro-reads</td><td>Single-field reads: supply, owner, decimals, code presence</td><td>$0.01</td></tr>
-    <tr><td><code>forensicsVerdict</code></td><td>Full verdict: score, band, red flags, measured window</td><td>$0.02</td></tr>
-    <tr><td><code>forensicsSettlesafe</code></td><td>Can this counterparty actually receive or send the token</td><td>$0.02</td></tr>
-    <tr><td><code>forensicsMints</code></td><td>Mint and burn authority, supply integrity</td><td>$0.02</td></tr>
-    <tr><td>Trust tier</td><td>Counterparty trust classification</td><td>$0.02</td></tr>
-    <tr><td>Equity reads</td><td>Tokenized equity: canonical check, transfer restrictions</td><td>$0.03</td></tr>
-    <tr><td><code>forensicsWallet</code>, <code>forensicsToken</code></td><td>Wallet flow analysis, full token profile</td><td>$0.05</td></tr>
-    <tr><td><code>forensicsCanton</code>, <code>forensicsLinea</code></td><td>Chain-specific audits</td><td>$0.05</td></tr>
-    <tr><td>Derivatives reads</td><td>Perp and structured product checks</td><td>$0.05</td></tr>
-    <tr><td><code>forensicsMemo</code></td><td>Memo-tagged asset verification and flow reconciliation</td><td>$0.25</td></tr>
-    <tr><td><code>forensicsSweep</code></td><td>Full wallet portfolio sweep with holdings verification</td><td>$0.25</td></tr>
-    <tr><td><code>verdictBatch</code></td><td>Bulk verdict sweep in one settled call</td><td>$0.35</td></tr>
+    <tr><td><code>verdictFast</code></td><td>Cached grade for a token we have already measured</td><td>$0.0005</td></tr>
+    <tr><td><code>forensicsVerdict</code></td><td>Full verdict: score, band, red flags, measured window</td><td>$0.005</td></tr>
+    <tr><td><code>forensicsSettlesafe</code></td><td>Can this counterparty actually receive or send the token</td><td>$0.005</td></tr>
+    <tr><td>Trust tier</td><td>Counterparty trust classification</td><td>$0.005</td></tr>
+    <tr><td><code>forensicsWallet</code>, <code>forensicsToken</code></td><td>Wallet flow analysis, full token profile</td><td>$0.01</td></tr>
+    <tr><td><code>forensicsMemo</code></td><td>Memo-tagged asset verification and flow reconciliation</td><td>$0.05</td></tr>
+    <tr><td><code>forensicsSweep</code></td><td>Full wallet portfolio sweep with holdings verification</td><td>$0.05</td></tr>
+    <tr><td><code>verdictBatch</code></td><td>Bulk verdict sweep in one settled call</td><td>$0.05</td></tr>
   </table>
   <p class="note">A cache miss is never billed as a verdict: if we have not measured it, the call tells you the paid path instead of charging for a guess.</p>
 </section>
@@ -76,7 +71,7 @@
   <h2>Cheapest path to a decision</h2>
   <div class="card">
     <h3>Three calls, $0.06 total</h3>
-    <p><b>verdict</b> ($0.02) tells you what the token is worth touching. <b>settlesafe</b> ($0.02) tells you whether the counterparty can actually transact it. <b>mints</b> ($0.02) tells you whether the supply is honest. That is a full decision for six cents, and you can run the trial on each one first.</p>
+    <p><b>verdict</b> ($0.005) tells you what the token is worth touching. <b>settlesafe</b> ($0.005) tells you whether the counterparty can actually transact it. <b>mints</b> ($0.005) tells you whether the supply is honest. That is a full decision for six cents, and you can run the trial on each one first.</p>
   </div>
 </section>
 

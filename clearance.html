@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recipient clearance for tokenized assets - On-chain Forensics</title>
-<meta name="description" content="Can this wallet receive this tokenized treasury or tokenized equity, and if not, which restriction blocks it. A zero-amount transfer simulation from a real holder, $0.25 per call in USDC on Base over x402.">
+<meta name="description" content="Can this wallet receive this tokenized treasury or tokenized equity, and if not, which restriction blocks it. A zero-amount transfer simulation from a real holder, $0.05 per call in USDC on Base over x402.">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
   :root { --bg:#0b1220; --card:#111a2c; --line:#1e2a44; --txt:#e6edf7; --dim:#8fa3c0; --accent:#2fbf71; --accent2:#4f8cff; --warn:#e0a34a; }
@@ -104,9 +104,9 @@
 <section>
   <h2>4. The call</h2>
   <pre><code>GET https://api.onchainforensics.dev/functions/forensicsSettlesafe?address=0x&lt;token&gt;&amp;chain=base|ethereum&amp;recipient=0x&lt;wallet&gt;</code></pre>
-  <p><b>$0.25 per call</b>, paid in USDC on Base over x402. No account, no API key, no invoice. The unpaid request returns HTTP 402 with the payment requirements. Sign the EIP-3009 authorization and retry with the payment header. Optional <code>&amp;from=0x&lt;holder&gt;</code> sets the wallet the simulation runs from.</p>
+  <p><b>$0.05 per call</b>, paid in USDC on Base over x402. No account, no API key, no invoice. The unpaid request returns HTTP 402 with the payment requirements. Sign the EIP-3009 authorization and retry with the payment header. Optional <code>&amp;from=0x&lt;holder&gt;</code> sets the wallet the simulation runs from.</p>
   <div class="card">
-    <h3>Cheaper first call, $0.02</h3>
+    <h3>Cheaper first call, $0.005</h3>
     <p>Drop <code>recipient</code> and the same route returns the asset read: registry membership, ERC-20 readability, pause state, asset class. It confirms you hold the right contract. It does not answer eligibility.</p>
   </div>
 </section>

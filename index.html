@@ -61,19 +61,19 @@
   <p style="color:var(--dim);margin-bottom:18px">Almost every question about an on-chain asset is one of these three. Each is a single call that ends in a decision, not a dashboard.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">
     <div style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)">
-      <div style="font-size:.78rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase">Decision 1 &middot; $0.02</div>
+      <div style="font-size:.78rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase">Decision 1 &middot; $0.005</div>
       <div style="font-weight:600;margin:6px 0">Is this token real, alive and safe to touch?</div>
       <div style="color:var(--dim);font-size:.92rem">A letter grade A to F, risk flags, a one-line roast and an explicit data_quality verdict.</div>
       <div style="margin-top:10px;font-size:.8rem;color:var(--dim)"><code>/functions/forensicsVerdict</code></div>
     </div>
     <div style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)">
-      <div style="font-size:.78rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase">Decision 2 &middot; $0.02</div>
+      <div style="font-size:.78rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase">Decision 2 &middot; $0.005</div>
       <div style="font-weight:600;margin:6px 0">Can I accept or settle against this right now?</div>
       <div style="color:var(--dim);font-size:.92rem">Catches paused, fee-trapped and clawback-capable assets before value moves.</div>
       <div style="margin-top:10px;font-size:.8rem;color:var(--dim)"><code>/functions/forensicsSettlesafe</code></div>
     </div>
     <div style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)">
-      <div style="font-size:.78rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase">Decision 3 &middot; $0.05</div>
+      <div style="font-size:.78rem;color:var(--accent);letter-spacing:.06em;text-transform:uppercase">Decision 3 &middot; $0.01</div>
       <div style="font-weight:600;margin:6px 0">Does this wallet hold what it claims?</div>
       <div style="color:var(--dim);font-size:.92rem">Reconciled holdings with an explicit holdings_status, never an empty portfolio.</div>
       <div style="margin-top:10px;font-size:.8rem;color:var(--dim)"><code>/functions/forensicsWallet</code></div>
@@ -116,7 +116,7 @@
   <h2>Buyer proof, before you pay</h2>
   <p style="color:var(--dim);font-size:.95rem">This is a live paid API that an independent third party has bought from and audited. Nothing here is self-reported.</p>
   <ul>
-    <li><b>Independently audited delivery.</b> paidfor.dev buys from hundreds of x402 sellers every six hours and publishes who delivers. Its public record for this API: <b>0 failed deliveries</b> across every paid call it made (6 calls at $0.02, last checked 2 Nov 2026). <a href="https://paidfor.dev/seller/api.onchainforensics.dev" style="color:var(--accent2)">See the record</a>.</li>
+    <li><b>Independently audited delivery.</b> paidfor.dev buys from hundreds of x402 sellers every six hours and publishes who delivers. Its public record for this API: <b>0 failed deliveries</b> across every paid call it made (6 calls at $0.005, last checked 2 Nov 2026). <a href="https://paidfor.dev/seller/api.onchainforensics.dev" style="color:var(--accent2)">See the record</a>.</li>
     <li><b>Challenge speed.</b> A 402 challenge returns in under a second (measured 0.44&ndash;0.50s), so an agent learns the exact price and terms in one round trip before committing funds.</li>
     <li><b>Free before paid.</b> Every visitor gets the full endpoint map at zero cost from the <a href="https://api.onchainforensics.dev/functions/forensicsApi?endpoint=info" style="color:var(--accent2)">info route</a>, and 10 verdict or settlesafe, 3 token or wallet, 5 of each single-question read, and 3 derivatives reads per day without a wallet.</li>
     <li><b>Reproducible output.</b> No LLM calls anywhere in the pipeline. The same block and the same inputs return the same memo, so a paid result can be re-run and checked.</li>
@@ -128,17 +128,17 @@
   <div class="grid">
     <div class="card">
       <h3>Due Diligence Memo</h3>
-      <div class="price">$0.25 <small>/ call &middot; $0.35 with counterparty trust screen</small></div>
+      <div class="price">$0.05 <small>/ call &middot; $0.05 with counterparty trust screen</small></div>
       <p>The composed tier: verdict + 24h supply forensics + wallet flows + settle-safe screen in one reproducible analyst memo, with a red-flag table and a bottom-line settlement recommendation. No LLM calls — same block, same memo.</p>
     </div>
     <div class="card">
       <h3>Token Verdict Card</h3>
-      <div class="price">$0.02 <small>/ call</small></div>
+      <div class="price">$0.005 <small>/ call</small></div>
       <p>One call, the whole story: activity score 0–100, verdict tier (RED_HOT → DORMANT), whale &amp; concentration flags, and a plain-English take you can ship straight to your users.</p>
     </div>
     <div class="card">
       <h3>Supply Audit &amp; Wallet Flow</h3>
-      <div class="price">$0.05 <small>/ call</small></div>
+      <div class="price">$0.01 <small>/ call</small></div>
       <p>Exact 24h net supply change with every mint/burn event, or full wallet flow analysis with top counterparties. Base, Ethereum mainnet, and Robinhood Chain Stock Tokens.</p>
     </div>
     <div class="card">
@@ -153,26 +153,26 @@
   <h2>Endpoints</h2>
   <table>
     <tr><th>Endpoint</th><th>Price</th><th>What you get</th></tr>
-<tr><td><code>memo</code></td><td>$0.25</td><td>Composed due-diligence memo: executive summary, supply forensics, wallet flows, settle-safe screen, severity-ranked red-flag table, bottom-line settlement recommendation. Optional counterparty trust screen.</td></tr>
-    <tr><td><code>verdict</code></td><td>$0.02</td><td>Token activity score, verdict tier, mints/burns, transfers, unique wallets, largest transfer, concentration share, flags, letter grade (A to F), a one-line roast, plain-English take.</td></tr>
-    <tr><td><code>deployer</code></td><td>$0.05</td><td>Who launched this contract: deploying address, creation tx, deployment block and time, deployer wallet age and transaction count, OFAC screen on the deployer, and a launch window when a chain has no indexer coverage. Unresolved deployers are reported as null, never guessed.</td></tr>
-    <tr><td><code>trust</code></td><td>$0.02</td><td>One-word trust answer: TRUSTED / CAUTION / HIGH_RISK / UNVERIFIABLE with reason codes, plus the exact checks that ran and the ones that did not.</td></tr>
-    <tr><td><code>token</code></td><td>$0.05</td><td>Exact 24h net supply change with full mint/burn event detail.</td></tr>
-    <tr><td><code>wallet</code></td><td>$0.05</td><td>Wallet flow analysis: transfers in/out, net, top counterparties.</td></tr>
-    <tr><td><code>canton</code></td><td>$0.05</td><td>Canton Network (CC) burn/mint snapshot: 24h ratio, cumulative, net emissions.</td></tr>
-    <tr><td><code>linea</code></td><td>$0.05</td><td>Linea burn-vault audit snapshot.</td></tr>
+<tr><td><code>memo</code></td><td>$0.05</td><td>Composed due-diligence memo: executive summary, supply forensics, wallet flows, settle-safe screen, severity-ranked red-flag table, bottom-line settlement recommendation. Optional counterparty trust screen.</td></tr>
+    <tr><td><code>verdict</code></td><td>$0.005</td><td>Token activity score, verdict tier, mints/burns, transfers, unique wallets, largest transfer, concentration share, flags, letter grade (A to F), a one-line roast, plain-English take.</td></tr>
+    <tr><td><code>deployer</code></td><td>$0.01</td><td>Who launched this contract: deploying address, creation tx, deployment block and time, deployer wallet age and transaction count, OFAC screen on the deployer, and a launch window when a chain has no indexer coverage. Unresolved deployers are reported as null, never guessed.</td></tr>
+    <tr><td><code>trust</code></td><td>$0.005</td><td>One-word trust answer: TRUSTED / CAUTION / HIGH_RISK / UNVERIFIABLE with reason codes, plus the exact checks that ran and the ones that did not.</td></tr>
+    <tr><td><code>token</code></td><td>$0.01</td><td>Exact 24h net supply change with full mint/burn event detail.</td></tr>
+    <tr><td><code>wallet</code></td><td>$0.01</td><td>Wallet flow analysis: transfers in/out, net, top counterparties.</td></tr>
+    <tr><td><code>canton</code></td><td>$0.01</td><td>Canton Network (CC) burn/mint snapshot: 24h ratio, cumulative, net emissions.</td></tr>
+    <tr><td><code>linea</code></td><td>$0.01</td><td>Linea burn-vault audit snapshot.</td></tr>
     <tr><td><code>supply</code></td><td>$0.01</td><td>Total supply, decimals, 24h supply change and whether the issuer moved supply.</td></tr>
 <tr><td><code>activity</code></td><td>$0.01</td><td>Transfers, unique wallets, velocity and largest transfer over an exact, reported block window.</td></tr>
 <tr><td><code>registry</code></td><td>$0.01</td><td>Verified-registry lookup: canonical alias and chain, no RPC. Answers whether this is the real contract.</td></tr>
-<tr><td><code>holders</code></td><td>$0.02</td><td>Top holders by balance with share of supply, and the sampling method stated up front.</td></tr>
-<tr><td><code>mints</code></td><td>$0.02</td><td>Mint events with amounts and destination wallets, plus a window total.</td></tr>
-<tr><td><code>burns</code></td><td>$0.02</td><td>Burn events with amounts and sending wallets, plus a window total.</td></tr>
-<tr><td><code>transfers</code></td><td>$0.02</td><td>The 20 largest transfers with both counterparties, per-address volume, mint/burn legs and the largest share of window volume.</td></tr>
-<tr><td><code>contract</code></td><td>$0.02</td><td>Bytecode size, proxy type (EIP-1167 / EIP-1967 / beacon), implementation and admin, owner, pause state, approximate deployment window.</td></tr>
-<tr><td><code>walletflows</code></td><td>$0.02</td><td>USDC in and out for one wallet: totals, largest flow each way, top counterparties, net flow, native balance and lifetime tx count.</td></tr>
+<tr><td><code>holders</code></td><td>$0.005</td><td>Top holders by balance with share of supply, and the sampling method stated up front.</td></tr>
+<tr><td><code>mints</code></td><td>$0.005</td><td>Mint events with amounts and destination wallets, plus a window total.</td></tr>
+<tr><td><code>burns</code></td><td>$0.005</td><td>Burn events with amounts and sending wallets, plus a window total.</td></tr>
+<tr><td><code>transfers</code></td><td>$0.005</td><td>The 20 largest transfers with both counterparties, per-address volume, mint/burn legs and the largest share of window volume.</td></tr>
+<tr><td><code>contract</code></td><td>$0.005</td><td>Bytecode size, proxy type (EIP-1167 / EIP-1967 / beacon), implementation and admin, owner, pause state, approximate deployment window.</td></tr>
+<tr><td><code>walletflows</code></td><td>$0.005</td><td>USDC in and out for one wallet: totals, largest flow each way, top counterparties, net flow, native balance and lifetime tx count.</td></tr>
 <tr><td><code>equity</code></td><td>$0.03</td><td>Tokenized-equity read: issuer, underlying ticker, on-chain share supply, 24h issuance, owner and pause state (Backed xStocks, Dinari dShares).</td></tr>
 <tr><td><code>equityverdict</code></td><td>$0.03</td><td>Issuer verification, pause state and the full activity verdict for a tokenized-stock contract, with a plain take.</td></tr>
-<tr><td><code>equitysettlesafe</code></td><td>$0.02</td><td>Pre-trade pass/fail for tokenized-stock pairs: issuer verification, pause state and asset screen combined.</td></tr>
+<tr><td><code>equitysettlesafe</code></td><td>$0.005</td><td>Pre-trade pass/fail for tokenized-stock pairs: issuer verification, pause state and asset screen combined.</td></tr>
 <tr><td><code>info</code></td><td>Free</td><td>Service directory probe — machine-readable listing of all endpoints.</td></tr>
     <tr><td><code>openapi</code></td><td>Free</td><td>Full OpenAPI 3.1 spec, machine-readable.</td></tr>
   </table>
@@ -200,7 +200,7 @@
 <section>
   <h2>The composed tier: Due Diligence Memo</h2>
   <div class="demo">
-    <p style="color:var(--dim)"><code>?endpoint=memo&amp;address=0x…&amp;chain=base</code> ($0.25; <b>$0.35</b> with <code>&amp;counterparty=0x…</code>) returns one memo:</p>
+    <p style="color:var(--dim)"><code>?endpoint=memo&amp;address=0x…&amp;chain=base</code> ($0.05; <b>$0.05</b> with <code>&amp;counterparty=0x…</code>) returns one memo:</p>
     <span class="tier">KNOWN_CANONICAL · THIN · settle-safe: true</span>
     <ul>
       <li><b>Header</b> — token, chain, block, generation time (citable decision record)</li>
@@ -221,12 +221,12 @@
     <p style="color:var(--dim)">The flagship settle-safe screen now covers <b>XRPL issued currencies</b> — the structural counterparty risk of IOUs, machine-readable:</p>
     <span class="tier">KNOWN_CANONICAL &middot; RLUSD &middot; issuer blackholed &middot; settle-safe: true</span>
     <ul>
-      <li><b>?endpoint=settlesafe&amp;chain=xrp&amp;token=rlusd</b> ($0.02) — or any issuer: <code>&amp;issuer=r...&amp;currency=USD</code></li>
+      <li><b>?endpoint=settlesafe&amp;chain=xrp&amp;token=rlusd</b> ($0.005) — or any issuer: <code>&amp;issuer=r...&amp;currency=USD</code></li>
       <li>Blackhole status (disabled master key + no regular key = obligations fixed)</li>
       <li>Default Ripple, No Freeze vs Global Freeze, and trustline clawback flags — decoded, with severity</li>
       <li>Outstanding obligations + trustline breadth via gateway_balances</li>
       <li>Verified registry: RLUSD (Ripple USD), GateHub USD — Bitstamp pending verification</li>
-      <li><b>?endpoint=wallet&amp;chain=xrp&amp;address=r...</b> ($0.05) — payments, offers, trustlines, counterparties, trust tiers</li>
+      <li><b>?endpoint=wallet&amp;chain=xrp&amp;address=r...</b> ($0.01) — payments, offers, trustlines, counterparties, trust tiers</li>
     </ul>
     <p style="margin-top:12px">Reads run against public rippled/Clio servers — no API keys. Same wallet, same x402 payment rail. XRPL verdict and due-diligence memos are live (chain=xrp&issuer=r...&currency=USD).</p>
   </div>
@@ -237,8 +237,8 @@
       <h2>MCP Server</h2>
       <p>The same forensics, callable from Claude, ChatGPT, or any MCP client. Streamable HTTP at
       <code>https://api.onchainforensics.dev/functions/forensicsMcp</code>. Tools: forensics_info (free),
-      token_verdict ($0.02), settle_safe ($0.02), wallet_screen ($0.05), token_profile ($0.05),
-      diligence_memo ($0.25, +$0.10 with counterparty screen). Paid tool calls use the same x402 flow:
+      token_verdict ($0.005), settle_safe ($0.005), wallet_screen ($0.01), token_profile ($0.01),
+      diligence_memo ($0.05, +$0.10 with counterparty screen). Paid tool calls use the same x402 flow:
       HTTP 402 with PAYMENT-REQUIRED, sign, retry with X-PAYMENT.</p>
     </section>
 
@@ -311,7 +311,7 @@
   <h2>Also from this operator: Canton Swap Broker</h2>
   <div class="card">
     <h3>Pay-per-call Canton DEX swaps via OneSwap</h3>
-    <p>Acting on what you found? Swap any settleable Canton token (CC, HECTO, USDCx, CBTC, EDELx) through OneSwap's atomic DvP escrow with the same x402 pay-per-call model — your agent gets a deposit party, funds it with a plain transfer, OneSwap settles atomically and the output returns to the sender. Settlement-accurate quotes $0.02, escrow swaps $0.05, lifecycle reads free.</p>
+    <p>Acting on what you found? Swap any settleable Canton token (CC, HECTO, USDCx, CBTC, EDELx) through OneSwap's atomic DvP escrow with the same x402 pay-per-call model — your agent gets a deposit party, funds it with a plain transfer, OneSwap settles atomically and the output returns to the sender. Settlement-accurate quotes $0.005, escrow swaps $0.01, lifecycle reads free.</p>
     <p style="margin-top:10px"><a href="https://leohoudinisanders-byte.github.io/canton-swap-broker/" style="color:var(--accent2)">Canton Swap Broker — landing + OpenAPI spec &rarr;</a></p>
   </div>
 </section>

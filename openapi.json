@@ -7,9 +7,9 @@
   "x-payment": {
    "protocol": "x402",
    "price": {
-    "default": "$0.05",
-    "verdict": "$0.02",
-    "settlesafe": "$0.02"
+    "default": "$0.01",
+    "verdict": "$0.005",
+    "settlesafe": "$0.005"
    },
    "amountAtomic": {
     "default": "50000",
@@ -30,12 +30,12 @@
     "https://facilitator.payai.network"
    ]
   },
-  "x-enriched": "Per-route tags, question-form summaries, typed parameter enums and examples, x-price-usd, plus the $0.001 cached verdict tier (Nov 6, 2026).",
+  "x-enriched": "Per-route tags, question-form summaries, typed parameter enums and examples, x-price-usd, plus the $0.0005 cached verdict tier (Nov 6, 2026).",
   "x-decisions": [
    {
     "id": "token",
     "question": "Is this token real, alive and safe to touch?",
-    "price_usd": 0.02,
+    "price_usd": "0.005",
     "route": "/functions/forensicsVerdict",
     "free_trial": "add trial=1 for free daily calls per IP",
     "answers_in": "one call: grade, risk flags, roast, data_quality"
@@ -43,7 +43,7 @@
    {
     "id": "settlement",
     "question": "Can I accept or settle against this token or wallet right now?",
-    "price_usd": 0.02,
+    "price_usd": "0.005",
     "route": "/functions/forensicsSettlesafe",
     "free_trial": "add trial=1 for free daily calls per IP",
     "answers_in": "one call: paused / fee-trap / clawback and an overall pass or fail"
@@ -51,7 +51,7 @@
    {
     "id": "wallet",
     "question": "Does this wallet actually hold what it claims?",
-    "price_usd": 0.05,
+    "price_usd": "0.01",
     "route": "/functions/forensicsWallet",
     "free_trial": "add trial=1 for 3 free calls per day per IP",
     "answers_in": "one call: reconciled holdings with an explicit holdings_status"
@@ -63,15 +63,15 @@
    "calls": [
     {
      "route": "/functions/forensicsVerdict",
-     "price_usd": 0.02
+     "price_usd": "0.005"
     },
     {
      "route": "/functions/forensicsSettlesafe",
-     "price_usd": 0.02
+     "price_usd": "0.005"
     },
     {
      "route": "/functions/forensicsMints",
-     "price_usd": 0.02
+     "price_usd": "0.005"
     }
    ]
   },
@@ -93,7 +93,7 @@
   "/functions/forensicsApi": {
    "get": {
     "summary": "Route map and pricing for all 36 routes",
-    "description": "LEGACY generic route (kept for existing integrations): all operations via ?endpoint=<name>. New integrations should use the dedicated per-operation routes (/functions/forensicsToken, .../forensicsVerdict, etc.), which advertise their own 402 payment metadata, input schemas and typed responses. Bare calls return the $0.02 directory tier.",
+    "description": "LEGACY generic route (kept for existing integrations): all operations via ?endpoint=<name>. New integrations should use the dedicated per-operation routes (/functions/forensicsToken, .../forensicsVerdict, etc.), which advertise their own 402 payment metadata, input schemas and typed responses. Bare calls return the $0.005 directory tier.",
     "parameters": [
      {
       "name": "endpoint",
@@ -122,7 +122,7 @@
         "options"
        ]
       },
-      "description": "Dataset to fetch (verdict & settlesafe = $0.02, others $0.05) memo = $0.25 composed due-diligence memo (verdict + token + settlesafe in one, plus red-flag table and bottom line)."
+      "description": "Dataset to fetch (verdict & settlesafe = $0.005, others $0.01) memo = $0.05 composed due-diligence memo (verdict + token + settlesafe in one, plus red-flag table and bottom line)."
      },
      {
       "name": "token",
@@ -653,13 +653,13 @@
   "/functions/forensicsMemo": {
    "get": {
     "summary": "Should I hold or settle against this token or wallet? Composed memo",
-    "description": "Composed due-diligence memo for one token: supply and flow forensics, asset verification, mints, holder concentration and a settle-safe screen, returned with a bottom line and section quality. Accepted input combinations: (1) address alone for an ERC-20 contract; (2) token alias alone (named EVM token, or an XRPL alias such as rlusd with chain=xrp); (3) chain=xrp with issuer and currency; (4) any of the above plus counterparty to add the trust section at the $0.35 tier. At least one target identifier must be present, but address is not required when a token alias identifies the target.",
+    "description": "Composed due-diligence memo for one token: supply and flow forensics, asset verification, mints, holder concentration and a settle-safe screen, returned with a bottom line and section quality. Accepted input combinations: (1) address alone for an ERC-20 contract; (2) token alias alone (named EVM token, or an XRPL alias such as rlusd with chain=xrp); (3) chain=xrp with issuer and currency; (4) any of the above plus counterparty to add the trust section at the $0.05 tier. At least one target identifier must be present, but address is not required when a token alias identifies the target.",
     "parameters": [
      {
       "name": "address",
       "in": "query",
       "required": false,
-      "description": "Memo target: ERC-20 contract (0x...) or XRPL issuer (r..., with chain=xrp). Accepted input combinations: (1) address alone for an ERC-20 contract; (2) token alias alone (named EVM token, or an XRPL alias such as rlusd with chain=xrp); (3) chain=xrp with issuer and currency; (4) any of the above plus counterparty to add the trust section at the $0.35 tier. At least one target identifier must be present, but address is not required when a token alias identifies the target.",
+      "description": "Memo target: ERC-20 contract (0x...) or XRPL issuer (r..., with chain=xrp). Accepted input combinations: (1) address alone for an ERC-20 contract; (2) token alias alone (named EVM token, or an XRPL alias such as rlusd with chain=xrp); (3) chain=xrp with issuer and currency; (4) any of the above plus counterparty to add the trust section at the $0.05 tier. At least one target identifier must be present, but address is not required when a token alias identifies the target.",
       "schema": {
        "type": "string",
        "pattern": "^0x[a-fA-F0-9]{40}$|^r[1-9A-HJ-NP-Za-km-z]{24,34}$",
@@ -744,7 +744,7 @@
       "name": "counterparty",
       "in": "query",
       "required": false,
-      "description": "Optional counterparty wallet to screen inside the memo; this adds the trust section and raises the price to the $0.35 tier.",
+      "description": "Optional counterparty wallet to screen inside the memo; this adds the trust section and raises the price to the $0.05 tier.",
       "schema": {
        "type": "string",
        "pattern": "^0x[a-fA-F0-9]{40}$|^r[1-9A-HJ-NP-Za-km-z]{24,34}$"
@@ -2814,7 +2814,7 @@
      "cached",
      "low-latency"
     ],
-    "summary": "Cached verdict in milliseconds: same grade and roast, $0.001",
+    "summary": "Cached verdict in milliseconds: same grade and roast, $0.0005",
     "operationId": "verdictFast",
     "x-price-usd": 0.001,
     "x-answers": "Same verdict as the live route, precomputed hourly and answered from a key lookup.",
@@ -2860,7 +2860,7 @@
     ],
     "responses": {
      "402": {
-      "description": "x402 v2 payment required, $0.001 in USDC on Base"
+      "description": "x402 v2 payment required, $0.0005 in USDC on Base"
      },
      "200": {
       "description": "Cached verdict. A cache miss returns 200 with cache_miss true and charges nothing."
@@ -2873,8 +2873,8 @@
     "tags": [
      "token-verdict"
     ],
-    "summary": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $0.35, 100 for $1.00, 250 for $2.00, 500 for $3.00.",
-    "description": "Batch screen of cached verdicts in one paid call, priced by size: 25 tokens for $0.35 (1.4 cents each), 100 for $1.00 (1.0 cent), 250 for $2.00 (0.8 cents), 500 for $3.00 (0.6 cents). One signature replaces up to 500, so per-token cost falls as the list grows and always beats buying single verdicts at $0.02. Returns the same letter grade, tier, score and roast as the live verdict, served from the hourly precomputed feed. The server picks the smallest tier that fits the request unless `tier` is sent. Tokens missing from the feed come back in `missed` with a pointer to the $0.02 live route, and a batch with nothing cached is verified but never settled, so it costs nothing. Requests larger than the chain's servable cache are refused with `coverage_exceeded` and the real number, so a large tier is never billed against a feed too small to fill it.",
+    "summary": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $0.05, 100 for $0.15, 250 for $0.30, 500 for $0.50.",
+    "description": "Batch screen of cached verdicts in one paid call, priced by size: 25 tokens for $0.05 (1.4 cents each), 100 for $0.15 (1.0 cent), 250 for $0.30 (0.8 cents), 500 for $0.50 (0.6 cents). One signature replaces up to 500, so per-token cost falls as the list grows and always beats buying single verdicts at $0.005. Returns the same letter grade, tier, score and roast as the live verdict, served from the hourly precomputed feed. The server picks the smallest tier that fits the request unless `tier` is sent. Tokens missing from the feed come back in `missed` with a pointer to the $0.005 live route, and a batch with nothing cached is verified but never settled, so it costs nothing. Requests larger than the chain's servable cache are refused with `coverage_exceeded` and the real number, so a large tier is never billed against a feed too small to fill it.",
     "operationId": "verdictBatch",
     "x-price-usd": 1.0,
     "requestBody": {
@@ -2894,7 +2894,7 @@
            "type": "string",
            "pattern": "^0x[0-9a-fA-F]{40}$"
           },
-          "description": "EVM token contracts, 1 to 500. The tier and price are set by how many you send: 25 = $0.35, 100 = $1.00, 250 = $2.00, 500 = $3.00."
+          "description": "EVM token contracts, 1 to 500. The tier and price are set by how many you send: 25 = $0.05, 100 = $0.15, 250 = $0.30, 500 = $0.50."
          },
          "chain": {
           "type": "string",
@@ -3068,10 +3068,10 @@
      }
     },
     "x-price-tiers": {
-     "t25": {"max_addresses": 25, "price_usd": "$0.35", "per_token": "$0.014"},
-     "t100": {"max_addresses": 100, "price_usd": "$1.00", "per_token": "$0.010"},
-     "t250": {"max_addresses": 250, "price_usd": "$2.00", "per_token": "$0.008"},
-     "t500": {"max_addresses": 500, "price_usd": "$3.00", "per_token": "$0.006"}
+     "t25": {"max_addresses": 25, "price_usd": "$0.05", "per_token": "$0.002"},
+     "t100": {"max_addresses": 100, "price_usd": "$0.15", "per_token": "$0.0015"},
+     "t250": {"max_addresses": 250, "price_usd": "$0.30", "per_token": "$0.0012"},
+     "t500": {"max_addresses": 500, "price_usd": "$0.50", "per_token": "$0.001"}
     }
    }
   },
@@ -3081,7 +3081,7 @@
      "credit-packs"
     ],
     "summary": "How do I stop signing a payment for every call? Buy credits once, then spend them from a key.",
-    "description": "Prepaid credit packs for high-volume agents. One x402 payment mints a key (returned once, stored only as a SHA-256 hash) that spends down against the cached tiers without a signature per request. Tiers: pack1 $1.00 for $1.10 of credit, pack25 $25.00 for $27.50, pack100 $100.00 for $120.00, pack250 $250.00 for $300.00 (sized for 500-token batch volume). Credit is spent at list price (verdict $0.001; batch priced by size: 25 addresses $0.35, 100 $1.00, 250 $2.00, 500 $3.00) and never expires. Live scan routes stay pay-per-call because each one spends real node reads. Actions: purchase (default, x402 paid), balance (free, send X-Credit-Key), redeem (spend credit).",
+    "description": "Prepaid credit packs for high-volume agents. One x402 payment mints a key (returned once, stored only as a SHA-256 hash) that spends down against the cached tiers without a signature per request. Tiers: pack1 $0.15 for $1.10 of credit, pack25 $25.00 for $27.50, pack100 $100.00 for $120.00, pack250 $250.00 for $300.00 (sized for 500-token batch volume). Credit is spent at list price (verdict $0.0005; batch priced by size: 25 addresses $0.05, 100 $0.15, 250 $0.30, 500 $0.50) and never expires. Live scan routes stay pay-per-call because each one spends real node reads. Actions: purchase (default, x402 paid), balance (free, send X-Credit-Key), redeem (spend credit).",
     "operationId": "forensicsCredits",
     "x-price-usd": 1.0,
     "x-answers": "Can I prepay for API usage instead of settling every call on-chain?",
@@ -3134,7 +3134,7 @@
           "items": {
            "type": "string"
           },
-          "description": "Token contracts for route=batch, 1 to 500. Credit is charged on the size ladder: 25 addresses $0.35, 100 $1.00, 250 $2.00, 500 $3.00."
+          "description": "Token contracts for route=batch, 1 to 500. Credit is charged on the size ladder: 25 addresses $0.05, 100 $0.15, 250 $0.30, 500 $0.50."
          },
          "chain": {
           "type": "string",
@@ -3263,7 +3263,7 @@
      },
      "paid": {
       "type": "string",
-      "description": "Amount charged for this call, e.g. $0.02"
+      "description": "Amount charged for this call, e.g. $0.005"
      },
      "settlement_tx": {
       "type": [
@@ -3298,7 +3298,7 @@
    },
    "SettleSafeResponse": {
     "type": "object",
-    "description": "Pre-trade settle-safe screen ($0.02). Answers: is this the real asset, and can this counterparty be trusted? Decisive negatives (not-a-contract, not-readable) are confirmed across independent RPCs; a degraded public-RPC network yields VERIFICATION_UNAVAILABLE instead of a false negative.",
+    "description": "Pre-trade settle-safe screen ($0.005). Answers: is this the real asset, and can this counterparty be trusted? Decisive negatives (not-a-contract, not-readable) are confirmed across independent RPCs; a degraded public-RPC network yields VERIFICATION_UNAVAILABLE instead of a false negative.",
     "required": [
      "endpoint",
      "checked_at",
@@ -3534,7 +3534,7 @@
    },
    "WalletResponse": {
     "type": "object",
-    "description": "Wallet forensics ($0.05): balance, lifetime tx count, ERC-20 flows and top counterparties (~100 min window), plus the machine-readable trust tier.",
+    "description": "Wallet forensics ($0.01): balance, lifetime tx count, ERC-20 flows and top counterparties (~100 min window), plus the machine-readable trust tier.",
     "properties": {
      "endpoint": {
       "type": "string",
@@ -3933,7 +3933,7 @@
    },
    "CantonResponse": {
     "type": "object",
-    "description": "Canton Network (CC) burn/mint snapshot ($0.05). Canton is a permissioned chain: metrics are snapshotted on-chain twice daily (07:30 and 19:30 America/Chicago) and served from the latest snapshot. Delta fields are since the previous snapshot and re-derived from stored totals if a snapshot is missing them.",
+    "description": "Canton Network (CC) burn/mint snapshot ($0.01). Canton is a permissioned chain: metrics are snapshotted on-chain twice daily (07:30 and 19:30 America/Chicago) and served from the latest snapshot. Delta fields are since the previous snapshot and re-derived from stored totals if a snapshot is missing them.",
     "properties": {
      "endpoint": {
       "type": "string",
@@ -4045,7 +4045,7 @@
    },
    "LineaResponse": {
     "type": "object",
-    "description": "Linea burn-vault forensics snapshot ($0.05): ground-truth audit of the Linea burn pipeline, re-scanned on-chain daily (~09:00 America/Chicago).",
+    "description": "Linea burn-vault forensics snapshot ($0.01): ground-truth audit of the Linea burn pipeline, re-scanned on-chain daily (~09:00 America/Chicago).",
     "properties": {
      "endpoint": {
       "type": "string",
@@ -4263,7 +4263,7 @@
        "object",
        "null"
       ],
-      "description": "Present on the $0.35 tier."
+      "description": "Present on the $0.05 tier."
      },
      "settlesafe_screen": {
       "type": [

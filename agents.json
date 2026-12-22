@@ -11,19 +11,19 @@
     "calls": [
       {
         "route": "verdict",
-        "price_usd": 0.02,
+        "price_usd": "0.005",
         "answers": "Is this token alive, who moves it, and does it grade as risky?",
         "call": "https://api.onchainforensics.dev/functions/forensicsApi?endpoint=verdict&address=0x<token>&chain=base"
       },
       {
         "route": "settlesafe",
-        "price_usd": 0.02,
+        "price_usd": "0.005",
         "answers": "Can I accept or settle against this token right now without a honeypot, pause or clawback?",
         "call": "https://api.onchainforensics.dev/functions/forensicsApi?endpoint=settlesafe&address=0x<token>&chain=base"
       },
       {
         "route": "mints",
-        "price_usd": 0.02,
+        "price_usd": "0.005",
         "answers": "Who is adding supply in this window, and how much?",
         "call": "https://api.onchainforensics.dev/functions/forensicsMints?token=0x<token>&chain=base"
       }
@@ -54,51 +54,51 @@
   ],
   "routes": {
     "verdict": {
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "answers": "Is this token alive and how risky?"
     },
     "settlesafe": {
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "answers": "Can I settle against it right now?"
     },
     "trust": {
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "answers": "One word: TRUSTED, CAUTION, HIGH_RISK, UNVERIFIABLE."
     },
     "mints": {
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "answers": "Who is adding supply?"
     },
     "deployer": {
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "answers": "Who launched this contract, and from which wallet?"
     },
     "token": {
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "answers": "Full token profile: supply, concentration, whale moves."
     },
     "wallet": {
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "answers": "Is this wallet worth trusting with settlement?"
     },
     "memo": {
-      "price_usd": 0.25,
+      "price_usd": "0.05",
       "answers": "A composed due-diligence answer for one token or wallet."
     },
     "sweep": {
-      "price_usd": 0.25,
+      "price_usd": "0.05",
       "answers": "Does this wallet actually hold what it claims?"
     },
     "canton": {
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "answers": "Canton emission and burn-mint snapshot."
     },
     "linea": {
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "answers": "Linea burn-vault stats."
     },
     "verdictFast": {
-      "price_usd": 0.001,
+      "price_usd": "0.0005",
       "answers": "Same verdict as above, cached, in milliseconds."
     }
   },
@@ -127,11 +127,11 @@
   "mcpServer": "https://api.onchainforensics.dev/functions/forensicsMcp",
   "cached_tier": {
     "route": "verdictFast",
-    "price_usd": 0.001,
+    "price_usd": "0.0005",
     "url": "https://api.onchainforensics.dev/functions/verdictFast?address=0x<token>&chain=base",
-    "why": "Sub-cent and low latency: precomputed continuously in the background, answered from a key lookup instead of a 1 to 14 second chain scan. Same grade and roast as the $0.02 live verdict.",
+    "why": "Sub-cent and low latency: precomputed continuously in the background, answered from a key lookup instead of a 1 to 14 second chain scan. Same grade and roast as the $0.005 live verdict.",
     "free_coverage_index": "https://api.onchainforensics.dev/functions/verdictFast?list=1",
-    "miss_policy": "No charge when a token is not in the feed; the response says cache_miss and points at the live $0.02 route.",
+    "miss_policy": "No charge when a token is not in the feed; the response says cache_miss and points at the live $0.005 route.",
     "growth": "The universe is discovered automatically from the Uniswap token list and built in time-budgeted shards; coverage expands every ten minutes."
   },
   "free_developer_key": {
@@ -161,7 +161,7 @@
     {
       "id": "token",
       "question": "Is this token real, alive and safe to touch?",
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "route": "/functions/forensicsVerdict",
       "free_trial": "add trial=1 for free daily calls per IP",
       "answers_in": "one call: grade, risk flags, roast, data_quality"
@@ -169,7 +169,7 @@
     {
       "id": "settlement",
       "question": "Can I accept or settle against this token or wallet right now?",
-      "price_usd": 0.02,
+      "price_usd": "0.005",
       "route": "/functions/forensicsSettlesafe",
       "free_trial": "add trial=1 for free daily calls per IP",
       "answers_in": "one call: paused / fee-trap / clawback and an overall pass or fail"
@@ -177,7 +177,7 @@
     {
       "id": "wallet",
       "question": "Does this wallet actually hold what it claims?",
-      "price_usd": 0.05,
+      "price_usd": "0.01",
       "route": "/functions/forensicsWallet",
       "free_trial": "add trial=1 for 3 free calls per day per IP",
       "answers_in": "one call: reconciled holdings with an explicit holdings_status"
@@ -189,15 +189,15 @@
     "calls": [
       {
         "route": "/functions/forensicsVerdict",
-        "price_usd": 0.02
+        "price_usd": "0.005"
       },
       {
         "route": "/functions/forensicsSettlesafe",
-        "price_usd": 0.02
+        "price_usd": "0.005"
       },
       {
         "route": "/functions/forensicsMints",
-        "price_usd": 0.02
+        "price_usd": "0.005"
       }
     ]
   },

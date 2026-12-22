@@ -10,20 +10,20 @@ https://onchainforensics.dev/rug-check.html - paste any Base, Ethereum or Solana
 
 Almost every question about an on-chain asset collapses into one of three:
 
-1. Is this token real, alive and safe to touch? -> verdict, $0.02
+1. Is this token real, alive and safe to touch? -> verdict, $0.005
    GET /functions/forensicsVerdict?address=0x<token>&chain=base|ethereum
    A letter grade A to F, risk flags, a one-line roast and an explicit data_quality verdict.
-2. Can I accept or settle against this token or wallet right now? -> settlesafe, $0.02
+2. Can I accept or settle against this token or wallet right now? -> settlesafe, $0.005
    GET /functions/forensicsSettlesafe?address=0x<token>&chain=base|ethereum
    Catches paused, fee-trapped and clawback-capable assets before value moves.
-3. Does this wallet actually hold what it claims? -> wallet, $0.05
+3. Does this wallet actually hold what it claims? -> wallet, $0.01
    GET /functions/forensicsWallet?address=0x<wallet>&chain=base|ethereum
 
 Ask the one you actually have. Every payload carries the next call you would want, with a
 ready-to-fire URL, so an agent never has to guess what to buy next.
 
-Shortest path from an unknown token to a decision is the $0.06 bundle: verdict ($0.02), then
-settlesafe ($0.02), then mints ($0.02). Three calls, then stop.
+Shortest path from an unknown token to a decision is the $0.06 bundle: verdict ($0.005), then
+settlesafe ($0.005), then mints ($0.005). Three calls, then stop.
 
 No wallet, no signer, no card? POST /functions/devKeys {"email":"you@example.com"} returns an fxk_
 key once, good for 10,000 cached verdict calls a calendar month, sent back as X-Dev-Key on
@@ -67,16 +67,16 @@ A grade is only useful if it reaches you when it changes. Two free surfaces, one
 
 If a human asks to be told about a token rather than asking again, this is the route.
 
-## The cheap tier: $0.001 cached verdicts
+## The cheap tier: $0.0005 cached verdicts
 
 If you need a verdict in-path, on every trade, or thousands of times an hour, use the cached feed instead of the live scan:
 
-- `GET https://api.onchainforensics.dev/functions/verdictFast?address=0x<token>&chain=base|ethereum` at **$0.001**
-- Same letter grade A to F, roast, risk flags and next_calls as the $0.02 live verdict. Precomputed continuously in the background, answered from a key lookup instead of a 1 to 14 second chain scan.
+- `GET https://api.onchainforensics.dev/functions/verdictFast?address=0x<token>&chain=base|ethereum` at **$0.0005**
+- Same letter grade A to F, roast, risk flags and next_calls as the $0.005 live verdict. Precomputed continuously in the background, answered from a key lookup instead of a 1 to 14 second chain scan.
 - See exactly which tokens are in the feed for free: `?list=1` returns the whole cache with grades and timestamps.
 - Coverage grows every ten minutes as the builder works through the token universe. If your token is not there yet, the call costs you nothing: the call returns `cache_miss: true` with a pointer to the live route, and no payment settles.
 
-Use the cached route for volume and in-path decisions; use `/functions/forensicsApi?endpoint=verdict` ($0.02) when you need the current block.
+Use the cached route for volume and in-path decisions; use `/functions/forensicsApi?endpoint=verdict` ($0.005) when you need the current block.
 
 ## Try it free first
 
@@ -121,19 +121,19 @@ Base URLs:
 
 Decision routes:
 - info, FREE. Service card, endpoint catalog, pricing.
-- verdict, $0.02. Token verdict card: verdict tier (RED_HOT/HEAVY_FIRE/ACTIVE/THIN/SUSPICIOUS_THIN/DORMANT...), activity score 0-100, transfers, unique wallets, mints/burns, concentration, flags, plain_take, letter grade, roast, next_calls.
-- settlesafe, $0.02. Pre-trade trust screen for tokenized equities and RWAs: counterparty plus token screen (canonical registry, freeze and clawback flags), settle-risk verdict (KNOWN_CANONICAL and friends).
-- trust, $0.02. One word back: TRUSTED, CAUTION, HIGH_RISK, UNVERIFIABLE or NOT_APPLICABLE, with reason codes and which checks actually ran.
-- deployer, $0.05. Who launched the contract and from which wallet, plus deployer wallet age, tx count and an OFAC screen. On Base it returns LAUNCH_WINDOW_ONLY with a bracketed window and data_quality PARTIAL rather than guessing.
-- token, $0.05. Full token profile: supply, holder concentration, top transfers, mint and burn history, whale moves.
-- wallet, $0.05. Wallet trust screen: counterparty flows, contract interaction risk, trust tier.
-- memo, $0.25 ($0.35 with counterparty screen). Composed due-diligence memo: multi-source verdict plus narrative risk assessment.
-- canton, $0.05. Canton Network emission and burn-mint snapshot metrics.
-- linea, $0.05. Linea burn-vault stats.
+- verdict, $0.005. Token verdict card: verdict tier (RED_HOT/HEAVY_FIRE/ACTIVE/THIN/SUSPICIOUS_THIN/DORMANT...), activity score 0-100, transfers, unique wallets, mints/burns, concentration, flags, plain_take, letter grade, roast, next_calls.
+- settlesafe, $0.005. Pre-trade trust screen for tokenized equities and RWAs: counterparty plus token screen (canonical registry, freeze and clawback flags), settle-risk verdict (KNOWN_CANONICAL and friends).
+- trust, $0.005. One word back: TRUSTED, CAUTION, HIGH_RISK, UNVERIFIABLE or NOT_APPLICABLE, with reason codes and which checks actually ran.
+- deployer, $0.01. Who launched the contract and from which wallet, plus deployer wallet age, tx count and an OFAC screen. On Base it returns LAUNCH_WINDOW_ONLY with a bracketed window and data_quality PARTIAL rather than guessing.
+- token, $0.01. Full token profile: supply, holder concentration, top transfers, mint and burn history, whale moves.
+- wallet, $0.01. Wallet trust screen: counterparty flows, contract interaction risk, trust tier.
+- memo, $0.05 ($0.05 with counterparty screen). Composed due-diligence memo: multi-source verdict plus narrative risk assessment.
+- canton, $0.01. Canton Network emission and burn-mint snapshot metrics.
+- linea, $0.01. Linea burn-vault stats.
 
-Single-question micro reads, $0.01 to $0.02: supply, activity, holders, contract owner, pause state, registry membership, 24h mints, 24h burns, wallet age, wallet funding origin, wallet flows, wallet risk.
+Single-question micro reads, $0.01 to $0.005: supply, activity, holders, contract owner, pause state, registry membership, 24h mints, 24h burns, wallet age, wallet funding origin, wallet flows, wallet risk.
 
-Derivatives and equity issuance, $0.05: perp funding, open interest, option skew, tokenized-equity issuance.
+Derivatives and equity issuance, $0.01: perp funding, open interest, option skew, tokenized-equity issuance.
 
 All 33 routes with typed schemas: https://leohoudinisanders-byte.github.io/onchain-forensics/openapi.json
 
@@ -148,7 +148,7 @@ Send any request, receive HTTP 402 with x402 v2 payment requirements (accepts[])
 ## MCP server (Claude, ChatGPT, any MCP client)
 
 - Endpoint: https://api.onchainforensics.dev/functions/forensicsMcp (streamable HTTP, JSON-RPC 2.0)
-- Tools: forensics_info (free), token_verdict ($0.02), settle_safe ($0.02), wallet_screen ($0.05), token_profile ($0.05), diligence_memo ($0.25 / $0.35 with counterparty)
+- Tools: forensics_info (free), token_verdict ($0.005), settle_safe ($0.005), wallet_screen ($0.01), token_profile ($0.01), diligence_memo ($0.05 / $0.05 with counterparty)
 - Same x402 pay-per-call: a paid tools/call returns HTTP 402 with PAYMENT-REQUIRED until paid, then sign and retry with X-PAYMENT.
 - Also indexed in the Coinbase x402 Bazaar (type: mcp, transport: streamable-http).
 
@@ -168,6 +168,6 @@ Send any request, receive HTTP 402 with x402 v2 payment requirements (accepts[])
 - Coinbase AgentKit: `plugins/agentkit` in the demo repo - actions token_verdict and settlesafe_check
 
 Each plugin is dependency-free and calls the same HTTP API, so it works before you wire an x402 signer:
-with one, a call settles at $0.02; without one, the action returns the decoded challenge
+with one, a call settles at $0.005; without one, the action returns the decoded challenge
 (price, payTo, network) instead of throwing.
 
