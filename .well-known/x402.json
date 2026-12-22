@@ -151,7 +151,7 @@
     }
   ],
   "bundle": {
-    "price_usd": 0.06,
+    "price_usd": 0.015,
     "why": "shortest path from an unknown token to a decision",
     "calls": [
       {
@@ -163,7 +163,7 @@
         "price_usd": "0.005"
       },
       {
-        "route": "/functions/forensicsMints",
+        "route": "/functions/forensicsTrust",
         "price_usd": "0.005"
       }
     ]
@@ -175,7 +175,7 @@
     "header": "X-Dev-Key",
     "route": "/functions/verdictFast"
   },
-  "lifecycleNote": "verdict, settlesafe and wallet are the promoted decisions. options, derivs and the tokenized-equity routes are live and priced but not promoted.",
+  "lifecycleNote": "verdict, settlesafe and trust are the promoted decisions. token, wallet, memo, sweep, the cached read and the batch screen are sold and advertised. The single-question micro reads were retired on 2026-12-01 and answer 410.",
   "routeCount": 10,
   "pricingNote": "Repriced 2026-12-22: verdict, settlesafe and trust $0.005; token and wallet $0.01; memo and sweep $0.05; cached verdict read $0.0005; batch from $0.05 for 25 addresses; watchlist $25/30d or $50/90d."
 }
