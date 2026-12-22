@@ -4,17 +4,82 @@
   "description": "Due-diligence forensics API for AI agents: token verdict cards, wallet trust screens, pre-trade settle-safe screens for tokenized equities, and composed due-diligence memos. Pay-per-call x402 v2, USDC on Base.",
   "resources": [
     {
-      "path": "/functions/forensicsGateway",
-      "url": "https://api.onchainforensics.dev/functions/forensicsGateway",
-      "description": "Directory endpoint: free service card + all endpoint/pricing metadata, x402-routes to every paid endpoint",
-      "priceUsd": "0.02",
+      "path": "/functions/alertsSubscribe",
+      "url": "https://api.onchainforensics.dev/functions/alertsSubscribe",
+      "description": "Watchlist alerts by email: grade-change alerts for the contracts you watch. Free tier is one email and up to three contracts at /functions/alertsFree, never charged. Paid is $25 for 30 days or $50 for 90 days, USDC on Base: send plan=month or plan=quarter, and the buyer email before payment. Paying again with the same email extends the subscription instead of stacking a duplicate row.",
+      "priceUsd": "25",
       "scheme": "exact",
       "network": "eip155:8453"
     },
     {
-      "path": "/functions/forensicsApi",
-      "url": "https://api.onchainforensics.dev/functions/forensicsApi",
-      "description": "Main API: info free; verdict/settlesafe $0.005; token/wallet/canton/linea $0.01; memo $0.01",
+      "path": "/functions/forensicsMemo",
+      "url": "https://api.onchainforensics.dev/functions/forensicsMemo",
+      "description": "Should I hold or settle against this token or wallet? Composed memo",
+      "priceUsd": "0.05",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/forensicsSettlesafe",
+      "url": "https://api.onchainforensics.dev/functions/forensicsSettlesafe",
+      "description": "Is it safe to accept or settle against this token? Registry membership, ERC-20 readability, pause state, and asset class (tokenized equity, fund or treasury). Add &recipient=0x<wallet> for RECIPIENT CLEARANCE at $0.02: simulates a real transfer to that wallet so you learn whether a permissioned or allowlisted asset will actually let it in. That answer is not sold anywhere else. Add &from=0x<holder> to name the wallet the simulation runs from.",
+      "priceUsd": "0.005",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/forensicsSweep",
+      "url": "https://api.onchainforensics.dev/functions/forensicsSweep",
+      "description": "Does this wallet actually hold what it claims?",
+      "priceUsd": "0.05",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/forensicsToken",
+      "url": "https://api.onchainforensics.dev/functions/forensicsToken",
+      "description": "Full token profile: supply, concentration, whale moves",
+      "priceUsd": "0.01",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/forensicsTrust",
+      "url": "https://api.onchainforensics.dev/functions/forensicsTrust",
+      "description": "One word: TRUSTED, CAUTION, HIGH_RISK or UNVERIFIABLE",
+      "priceUsd": "0.005",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/forensicsVerdict",
+      "url": "https://api.onchainforensics.dev/functions/forensicsVerdict",
+      "description": "Is this token alive and how risky? Letter grade, roast, risk flags",
+      "priceUsd": "0.005",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/forensicsWallet",
+      "url": "https://api.onchainforensics.dev/functions/forensicsWallet",
+      "description": "Is this wallet worth trusting with settlement?",
+      "priceUsd": "0.01",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/verdictBatch",
+      "url": "https://api.onchainforensics.dev/functions/verdictBatch",
+      "description": "How do a whole candidate list of tokens score? Batch screen of cached verdicts in one call: 25 for $0.05, 100 for $0.15, 250 for $0.30, 500 for $0.50 (0.1 to 0.2 cents per token, one signature instead of hundreds, and cheaper per token than the $0.005 single verdict). Price is set by how many addresses you send; the bare-URL challenge quotes the $0.05 entry tier.",
+      "priceUsd": "0.05",
+      "scheme": "exact",
+      "network": "eip155:8453"
+    },
+    {
+      "path": "/functions/verdictFast",
+      "url": "https://api.onchainforensics.dev/functions/verdictFast",
+      "description": "Cached verdict in milliseconds: same grade and roast, $0.0005",
+      "priceUsd": "0.0005",
       "scheme": "exact",
       "network": "eip155:8453"
     }
@@ -110,5 +175,7 @@
     "header": "X-Dev-Key",
     "route": "/functions/verdictFast"
   },
-  "lifecycleNote": "verdict, settlesafe and wallet are the promoted decisions. options, derivs and the tokenized-equity routes are live and priced but not promoted."
+  "lifecycleNote": "verdict, settlesafe and wallet are the promoted decisions. options, derivs and the tokenized-equity routes are live and priced but not promoted.",
+  "routeCount": 10,
+  "pricingNote": "Repriced 2026-12-22: verdict, settlesafe and trust $0.005; token and wallet $0.01; memo and sweep $0.05; cached verdict read $0.0005; batch from $0.05 for 25 addresses; watchlist $25/30d or $50/90d."
 }
